@@ -1,0 +1,4461 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ULTIMAX HRIS — Enterprise Human Resource & Workforce Management System</title>
+
+  <!-- PWA / Mobile App Meta -->
+  <meta name="theme-color" content="#245FE8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ULTIMAX HRIS">
+  <meta name="application-name" content="ULTIMAX HRIS">
+  <meta name="description" content="Enterprise Human Resource & Workforce Management System - Ultimax Security Services">
+  <meta name="msapplication-TileColor" content="#0A0A0A">
+
+  <!-- Manifest & Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+
+  <style>
+
+    :root {
+      --bg: #0A0A0A;
+      --surface: #121417;
+      --panel: #16191E;
+      --panel-alt: #1C2026;
+      --navy: #07090D;
+      --blue: #245FE8;
+      --blue-hover: #1D4ED8;
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --line: #262C36;
+      --green: #16A34A;
+      --green-bg: #052E16;
+      --amber: #F59E0B;
+      --amber-bg: #451A03;
+      --red: #EF4444;
+      --red-bg: #450A0A;
+      --gold: #EAB308;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 13.5px/1.45 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    code {
+      background: #1E242E;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #93C5FD;
+      font-size: 12px;
+    }
+
+    /* Top System Bar */
+    .sysbar {
+      background: #050608;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sysbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--amber);
+      margin-right: 6px;
+    }
+
+    .status-dot.user {
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+    }
+
+    .status-dot.admin {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Main Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      min-height: calc(100vh - 36px);
+    }
+
+    /* Sidebar */
+    .side {
+      background: var(--navy);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand {
+      padding: 6px 10px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--gold);
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .nav-group {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 12px 10px 4px;
+    }
+
+    .nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      padding: 9px 11px;
+      border-radius: 9px;
+      margin: 2px 0;
+      font-size: 13px;
+      transition: all 0.12s ease;
+    }
+
+    .nav button:hover {
+      background: #161B24;
+      color: #FFFFFF;
+    }
+
+    .nav button.active {
+      background: rgba(36, 95, 232, 0.18);
+      border-color: rgba(36, 95, 232, 0.45);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      background: #1C222D;
+      color: var(--muted);
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .nav button.active .nav-count {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .sidefoot {
+      margin-top: auto;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Main Content Area */
+    .main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 62px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .crumb {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .top-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-link {
+      color: #60A5FA;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .site-link:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      padding: 24px 26px;
+      max-width: 1580px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Page Header */
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .heading h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #FFFFFF;
+    }
+
+    .heading p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease;
+    }
+
+    .btn:hover {
+      background: #262C36;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn.primary:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn.success {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn.success:hover {
+      background: #15803D;
+    }
+
+    .btn.danger {
+      background: var(--red-bg);
+      border-color: #7F1D1D;
+      color: #FCA5A5;
+    }
+
+    .btn.danger:hover {
+      background: #7F1D1D;
+      color: #FFFFFF;
+    }
+
+    .btn.sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+    }
+
+    /* Dedicated User Login & Sign Up Page View */
+    .auth-page-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0 36px;
+    }
+
+    .auth-portal-card {
+      width: min(500px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .auth-portal-head {
+      padding: 24px 26px 18px;
+      background: var(--navy);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .auth-portal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .auth-portal-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0D1015;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .auth-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 13px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .auth-tab.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--blue);
+      background: rgba(36, 95, 232, 0.14);
+    }
+
+    .auth-portal-body {
+      padding: 24px 26px 26px;
+    }
+
+    .auth-alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .auth-alert.err {
+      background: var(--red-bg);
+      border: 1px solid #991B1B;
+      color: #FCA5A5;
+    }
+
+    .auth-alert.ok {
+      background: var(--green-bg);
+      border: 1px solid #166534;
+      color: #86EFAC;
+    }
+
+    .auth-note-box {
+      margin-top: 16px;
+      padding: 11px 13px;
+      background: #0F131A;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Departmental Quick-Access Grid */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .dept-btn {
+      background: linear-gradient(145deg, #161A22 0%, #11141B 100%);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      color: var(--ink);
+      transition: all 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dept-btn:hover {
+      border-color: var(--blue);
+      background: linear-gradient(145deg, #1B2230 0%, #141923 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(36, 95, 232, 0.32);
+    }
+
+    .dept-btn:active {
+      transform: translateY(0);
+    }
+
+    .dept-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .dept-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(36, 95, 232, 0.14);
+      border: 1px solid rgba(36, 95, 232, 0.35);
+      color: #60A5FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .dept-btn:hover .dept-icon {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .dept-info {
+      min-width: 0;
+    }
+
+    .dept-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dept-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dept-badge {
+      background: #1E242E;
+      border: 1px solid #2D3748;
+      color: #93C5FD;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .dept-btn:hover .dept-badge {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(234, 179, 8, 0.45);
+      color: var(--gold);
+    }
+
+    .active-dept-banner {
+      padding: 10px 16px;
+      background: rgba(36, 95, 232, 0.14);
+      border-bottom: 1px solid rgba(36, 95, 232, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #BFDBFE;
+    }
+
+    /* KPI Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: #FFFFFF;
+      margin-top: 6px;
+    }
+
+    .stat span {
+      font-size: 11px;
+      color: #60A5FA;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .panelhead {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #13161B;
+      flex-wrap: wrap;
+    }
+
+    .panelhead h3 {
+      margin: 0;
+      font-size: 14.5px;
+      color: #FFFFFF;
+    }
+
+    .panelbody {
+      padding: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .toolbar input,
+    .toolbar select {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .toolbar input:focus,
+    .toolbar select:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    /* Tables — Clean Single-Line Expanded Layout */
+    .tablewrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+
+    th,
+    td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    th {
+      background: #111419;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      position: sticky;
+      top: 0;
+    }
+
+    tbody tr:hover td {
+      background: #1B2028;
+    }
+
+    /* Status Badges */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #27303F;
+      color: #E2E8F0;
+    }
+
+    .pill.Active,
+    .pill.Approved,
+    .pill.Verified,
+    .pill.Hired,
+    .pill.Completed,
+    .pill.Paid,
+    .pill.Issued,
+    .pill.Confirmed {
+      background: var(--green-bg);
+      color: #4ADE80;
+      border: 1px solid #166534;
+    }
+
+    .pill.Pending,
+    .pill.Submitted,
+    .pill.New,
+    .pill.Shortlisted,
+    .pill.Interview,
+    .pill.Recommended,
+    .pill.Processing,
+    .pill.Planned,
+    .pill.On-Leave {
+      background: var(--amber-bg);
+      color: #FBBF24;
+      border: 1px solid #92400E;
+    }
+
+    .pill.Rejected,
+    .pill.Declined,
+    .pill.Terminated,
+    .pill.Inactive,
+    .pill.AWOL,
+    .pill.Abandoned,
+    .pill.Lost,
+    .pill.Damaged,
+    .pill.Resigned {
+      background: var(--red-bg);
+      color: #F87171;
+      border: 1px solid #991B1B;
+    }
+
+    .link {
+      background: none;
+      border: 0;
+      color: #60A5FA;
+      font-weight: 600;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .link.del {
+      color: #F87171;
+    }
+
+    /* Avatars */
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #334155;
+      vertical-align: middle;
+      background: #1E293B;
+    }
+
+    .avatar-placeholder {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1E293B;
+      color: #93C5FD;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #334155;
+    }
+
+    .avatar-lg {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #334155;
+    }
+
+    /* Progress Bars */
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+
+    .bar {
+      height: 7px;
+      background: #222834;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--blue);
+      border-radius: 99px;
+    }
+
+    /* Alerts & Notes */
+    .note {
+      padding: 12px 15px;
+      background: rgba(36, 95, 232, 0.12);
+      border: 1px solid rgba(36, 95, 232, 0.35);
+      color: #BFDBFE;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+
+    .note.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #FDE68A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-banner {
+      padding: 10px 14px;
+      background: #0F172A;
+      border: 1px solid #1E3A8A;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #93C5FD;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Modals */
+    .modalback {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modalback.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(860px, 100%);
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal>form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .modalhead {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .modalhead h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #FFFFFF;
+    }
+
+    .modalbody {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .modalfoot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #12151A;
+      flex-shrink: 0;
+    }
+
+    .x {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .x:hover {
+      color: #FFFFFF;
+    }
+
+    /* Form Grid */
+    .formgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .formgrid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .formgrid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: #FFFFFF;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .field input[readonly] {
+      background: #0E1014;
+      color: #93C5FD;
+      border-color: #1E293B;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Timesheet Entry Highlight Box inside Profile */
+    .timesheet-form-card {
+      background: linear-gradient(180deg, #131720 0%, #0F131A 100%);
+      border: 1px solid #1E3A8A;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .timesheet-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #0B0E14;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 15px;
+      margin-top: 14px;
+    }
+
+    .ts-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ts-metric small {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ts-metric strong {
+      font-size: 16px;
+      color: #60A5FA;
+    }
+
+    /* Detail View Grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .detail-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .detail-item div {
+      color: #FFFFFF;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 100;
+    }
+
+    .empty {
+      padding: 36px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    /* Clickable Employee ID Link */
+    .emp-id-link {
+      background: #1E242E;
+      border: 1px solid #2D3748;
+      color: #60A5FA;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
+    }
+
+    .emp-id-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* Employee Profile View */
+    .profile-hero {
+      background: linear-gradient(135deg, #12161F 0%, #0B0E14 100%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Dedicated Profile Picture Card */
+    .profile-photo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #0F131A;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 164px;
+      text-align: center;
+    }
+
+    .profile-photo-frame {
+      width: 132px;
+      height: 132px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #334155;
+      background: #161B24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-photo-frame .initials-fallback {
+      font-size: 38px;
+      font-weight: 800;
+      color: #93C5FD;
+      letter-spacing: 1px;
+    }
+
+    .profile-photo-caption {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .profile-photo-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .profile-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .meta-tag {
+      background: #181D26;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .profile-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .profile-tab:hover {
+      color: #FFFFFF;
+      background: #161B24;
+    }
+
+    .profile-tab.active {
+      color: #60A5FA;
+      border-bottom-color: var(--blue);
+      background: rgba(36, 95, 232, 0.1);
+    }
+
+    .profile-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .stats,
+      .profile-kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .dept-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .formgrid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .nav button {
+        width: auto;
+      }
+
+      .nav-group,
+      .sidefoot {
+        display: none;
+      }
+
+      .grid-2,
+      .grid-3,
+      .formgrid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats,
+      .profile-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .formgrid,
+      .formgrid-4,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        padding: 16px 14px;
+      }
+
+      .topbar {
+        padding: 0 14px;
+        height: 56px;
+      }
+
+      .btn {
+        min-height: 40px;
+        padding: 10px 14px;
+      }
+
+      .nav button {
+        padding: 11px 12px;
+      }
+    }
+
+    /* PWA / standalone mode refinements */
+    @media (display-mode: standalone) {
+      body {
+        /* Respect iOS safe areas */
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      .sysbar {
+        padding-top: max(7px, env(safe-area-inset-top));
+      }
+    }
+
+    /* Prevent pull-to-refresh overscroll on some mobile browsers when used as app */
+    html, body {
+      overscroll-behavior-y: contain;
+    }
+
+    @media print {
+
+
+      .sysbar,
+      .side,
+      .topbar,
+      .toolbar,
+      .actions,
+      .modalfoot,
+      .btn,
+      .link {
+        display: none !important;
+      }
+
+      body,
+      .panel,
+      .stat {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border-color: #CBD5E1 !important;
+      }
+
+      th,
+      td {
+        color: #000000 !important;
+        border-color: #CBD5E1 !important;
+      }
+
+      .shell {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top System Status Bar -->
+  <div class="sysbar">
+    <div class="sysbar-left">
+      <span id="roleBadge"><span class="status-dot"></span>Guest Mode (Read-Only)</span>
+      <span>•</span>
+      <span>Port Moresby, PNG</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button type="button" id="installAppBtn" class="btn sm" style="background:linear-gradient(135deg,#1D4ED8,#245FE8);border-color:#245FE8;color:#fff" onclick="triggerPwaInstall()">
+        📲 Install App
+      </button>
+      <button type="button" id="authToggleBtn" class="btn sm primary" onclick="handleAuthClick()">Admin Login</button>
+      <button type="button" id="userLoginNavBtn" class="btn sm" onclick="openUserAuthPage('login')">User Login</button>
+      <button type="button" id="userSignupNavBtn" class="btn sm success" onclick="openUserAuthPage('signup')">Sign Up</button>
+      <button type="button" id="userSignoutBtn" class="btn sm danger hidden" onclick="logoutRegisteredUser()">Sign Out User</button>
+    </div>
+  </div>
+
+
+  <div class="shell">
+    <!-- Sidebar Navigation -->
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-title">ULTIMAX HRIS <span class="brand-badge">v3.9</span></div>
+        <small>Workforce &amp; Operations DBMS</small>
+      </div>
+
+      <div class="nav">
+        <div class="nav-group">Overview</div>
+        <button type="button" data-page="dashboard" class="active"><span>▦ &nbsp;Dashboard</span></button>
+        <button type="button" data-page="auth"><span>🔐 &nbsp;User Login / Sign Up</span></button>
+
+        <div class="nav-group">Core HR &amp; Recruitment</div>
+        <button type="button" data-page="employees"><span>♧ &nbsp;Employee Register</span><span class="nav-count" id="nav-cnt-employees">0</span></button>
+        <button type="button" data-page="applications"><span>♙ &nbsp;Applications</span><span class="nav-count" id="nav-cnt-applications">0</span></button>
+        <button type="button" data-page="leave"><span>◷ &nbsp;Employee Leave</span><span class="nav-count" id="nav-cnt-leave">0</span></button>
+        <button type="button" data-page="exits"><span>⇥ &nbsp;Exit / Leavers</span><span class="nav-count" id="nav-cnt-exits">0</span></button>
+
+        <div class="nav-group">Operations &amp; Logistics</div>
+        <button type="button" data-page="timesheets"><span>⏱ &nbsp;Hour Entry Tally Sheet</span><span class="nav-count" id="nav-cnt-timesheets">0</span></button>
+        <button type="button" data-page="training"><span>▤ &nbsp;Training Records</span><span class="nav-count" id="nav-cnt-training">0</span></button>
+        <button type="button" data-page="roster"><span>📅 &nbsp;Training Roster</span><span class="nav-count" id="nav-cnt-roster">0</span></button>
+        <button type="button" data-page="uniforms"><span>▣ &nbsp;Uniforms &amp; PPE</span><span class="nav-count" id="nav-cnt-uniforms">0</span></button>
+        <button type="button" data-page="payroll"><span>＄ &nbsp;Salary &amp; Pay Queries</span><span class="nav-count" id="nav-cnt-payroll">0</span></button>
+        <button type="button" data-page="accommodation"><span>⌂ &nbsp;Accommodation Keys</span><span class="nav-count" id="nav-cnt-accommodation">0</span></button>
+        <button type="button" data-page="guardians"><span>☎ &nbsp;Guardian Contacts</span><span class="nav-count" id="nav-cnt-guardians">0</span></button>
+
+        <div class="nav-group">Administration</div>
+        <button type="button" data-page="reports"><span>▥ &nbsp;Reports &amp; Exports</span></button>
+        <button type="button" data-page="data"><span>⚙ &nbsp;Data &amp; Backup</span></button>
+      </div>
+
+      <div class="sidefoot">
+        Ultimax Security Services Ltd.<br>
+        Relational Local Storage: <code>uss_hris_v35</code>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="crumb">USS HRIS / <span id="crumb">Dashboard</span></div>
+          <div class="top-title" id="topTitle">Workforce Overview</div>
+        </div>
+        <div class="topbar-right">
+          <a class="site-link" href="https://www.ultimax.com.pg/" target="_blank" rel="noopener">ultimax.com.pg ↗</a>
+          <button type="button" class="btn sm" onclick="window.print()">🖨 Print View</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- DEDICATED USER LOGIN & SIGN UP PAGE -->
+        <section id="page-auth" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>User Login &amp; Account Registration</h1>
+              <p>Sign in with your registered credentials or create a new staff/HR account to unlock all registration pages and forms.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="go('dashboard')">← Back to Dashboard</button>
+            </div>
+          </div>
+
+          <div class="auth-page-wrap">
+            <div class="auth-portal-card">
+              <div class="auth-portal-head">
+                <h2>ULTIMAX HRIS <span class="brand-badge">PORTAL ACCESS</span></h2>
+                <p>Registered users gain immediate access to Employee, Timesheet, Leave, Recruitment, Training, PPE, Payroll &amp; Logistics registration forms.</p>
+              </div>
+
+              <div class="auth-tabs">
+                <button type="button" id="authPageTabLogin" class="auth-tab active" onclick="switchAuthPortalTab('login')">User Login</button>
+                <button type="button" id="authPageTabSignup" class="auth-tab" onclick="switchAuthPortalTab('signup')">Create Account (Sign Up)</button>
+              </div>
+
+              <div class="auth-portal-body">
+                <div id="authPortalAlert" class="hidden"></div>
+
+                <!-- USER LOGIN FORM -->
+                <form id="userLoginForm" onsubmit="submitUserLogin(event)">
+                  <div class="field" style="margin-bottom:14px">
+                    <label>Username or Work Email *</label>
+                    <input type="text" id="uLoginId" required placeholder="Enter your username or email" autocomplete="username">
+                  </div>
+                  <div class="field" style="margin-bottom:18px">
+                    <label>Password *</label>
+                    <input type="password" id="uLoginPwd" required placeholder="Enter your password" autocomplete="current-password">
+                  </div>
+                  <button type="submit" class="btn primary" style="width:100%;padding:10px">Sign In &amp; Unlock Registration Forms →</button>
+
+                  <div class="auth-note-box">
+                    <strong>First time accessing the system?</strong> Click <strong>Create Account (Sign Up)</strong> above to register your staff or HR profile and immediately unlock all registration pages and forms.
+                  </div>
+                </form>
+
+                <!-- USER SIGN UP FORM -->
+                <form id="userSignupForm" class="hidden" onsubmit="submitUserSignup(event)">
+                  <div class="formgrid">
+                    <div class="field full">
+                      <label>Full Name *</label>
+                      <input type="text" id="uRegFullName" required placeholder="e.g. Samuel Mulu">
+                    </div>
+                    <div class="field">
+                      <label>Username *</label>
+                      <input type="text" id="uRegUsername" required placeholder="e.g. smulu" autocomplete="username">
+                    </div>
+                    <div class="field">
+                      <label>Employee / Staff ID</label>
+                      <input type="text" id="uRegEmpId" placeholder="Optional (e.g. 240512-180)">
+                    </div>
+                    <div class="field full">
+                      <label>Work Email *</label>
+                      <input type="email" id="uRegEmail" required placeholder="e.g. hr1@ultimax.com.pg" autocomplete="email">
+                    </div>
+                    <div class="field">
+                      <label>Department *</label>
+                      <select id="uRegDept" required>
+                        <option value="Human Resource">Human Resource</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Chauffeur">Chauffeur</option>
+                        <option value="Logistics">Logistics</option>
+                        <option value="Finance">Finance</option>
+                        <option value="ICT">ICT</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Client Relation">Client Relation</option>
+                        <option value="Governance">Governance</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>Position / Role *</label>
+                      <input type="text" id="uRegTitle" required placeholder="e.g. HR Officer / Supervisor">
+                    </div>
+                    <div class="field">
+                      <label>Password *</label>
+                      <input type="password" id="uRegPwd" required minlength="6" placeholder="Min. 6 characters" autocomplete="new-password">
+                    </div>
+                    <div class="field">
+                      <label>Confirm Password *</label>
+                      <input type="password" id="uRegPwdConfirm" required minlength="6" placeholder="Re-enter password" autocomplete="new-password">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn success" style="width:100%;padding:10px;margin-top:16px">Complete Sign Up &amp; Access Forms →</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard">
+          <div class="heading">
+            <div>
+              <h1>ULTIMAX Workforce &amp; HR Dashboard</h1>
+              <p>Live operational metrics across staff biodata, recruitment, leave applications, timesheet hours, and field logistics.
+              </p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportBackup()">⬇ Full JSON Backup</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('employees')">+ Add Employee</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('timesheets')">+ Log Timesheet</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('leave')">+ Record Leave</button>
+            </div>
+          </div>
+
+          <div id="guestAccessBanner" class="note warn">
+            <span><strong>Registration Forms Locked (Guest Mode):</strong> Sign in or create a user account to access and submit Employee, Timesheet, Leave, Recruitment, Training, PPE, Payroll, Accommodation, and Guardian registration forms.</span>
+            <div class="actions">
+              <button type="button" class="btn sm primary" onclick="openUserAuthPage('login')">User Login</button>
+              <button type="button" class="btn sm success" onclick="openUserAuthPage('signup')">Sign Up</button>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>Relational HRIS Active:</strong> Selecting or entering an <strong>Employee ID</strong> in Timesheet Tally, Leave,
+            Training, Exit, Uniforms, Payroll, Roster, Accommodation, or Guardian forms automatically links and fills
+            the employee's Name, Position, Department, and Work Location from the Employee Register.
+          </div>
+
+          <div class="stats" id="dashStats"></div>
+
+          <!-- DEPARTMENTAL WORKFORCE QUICK-ACCESS PANEL -->
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Departmental Workforce Quick-Access</h3>
+              <button type="button" class="link" onclick="openDepartmentRegister('')">View All Departments →</button>
+            </div>
+            <div class="panelbody">
+              <div class="dept-grid" id="dashDepartmentGrid"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panelhead">
+                <h3>Leave Applications by Type</h3>
+                <button type="button" class="link" onclick="go('leave')">Open Leave Register →</button>
+              </div>
+              <div class="panelbody" id="leaveTypeChart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panelhead">
+                <h3>Recruitment Pipeline</h3>
+                <button type="button" class="link" onclick="go('applications')">Open Applications →</button>
+              </div>
+              <div class="panelbody" id="pipelineChart"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Recent Leave Applications</h3>
+              <button type="button" class="link" onclick="go('leave')">View All Leave Records →</button>
+            </div>
+            <div id="recentLeaveTable"></div>
+          </div>
+        </section>
+
+        <!-- DYNAMIC MODULE PAGES -->
+        <section id="page-employees" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Employee Register (Biodata)</h1>
+              <p>Master personnel registry with ID numbers, positions, locations, banking, attendance, and photos.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('employees')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('employees')">+ Add Employee</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div id="deptActiveBanner" class="active-dept-banner hidden">
+              <span>Filtered by Department: <strong id="deptActiveLabel"></strong></span>
+              <button type="button" class="btn sm" onclick="clearDepartmentFilter()">✕ Clear Department Filter</button>
+            </div>
+            <div class="toolbar">
+              <input id="search-employees" placeholder="Search Employee ID, name, position, location, department…" oninput="renderTable('employees')">
+              <select id="filter-dept-employees" onchange="onDepartmentDropdownChange()">
+                <option value="">All Departments</option>
+                <option value="Operations">Operations</option>
+                <option value="Chauffeur">Chauffeur</option>
+                <option value="Human Resource">Human Resource</option>
+                <option value="Logistics">Logistics</option>
+                <option value="Finance">Finance</option>
+                <option value="ICT">ICT</option>
+                <option value="Admin">Admin</option>
+                <option value="Client Relation">Client Relation</option>
+                <option value="Governance">Governance</option>
+              </select>
+              <select id="filter-employees" onchange="renderTable('employees')">
+                <option value="">All Employment Statuses</option>
+                <option>Active</option>
+                <option>On Leave</option>
+                <option>Resigned</option>
+                <option>Terminated</option>
+                <option>Abandoned</option>
+                <option>Inactive</option>
+                <option>AWOL</option>
+              </select>
+            </div>
+            <div id="table-employees"></div>
+            <div class="panelbody small muted" id="count-employees"></div>
+          </div>
+        </section>
+
+
+        <!-- DEDICATED EMPLOYEE PROFILE VIEW -->
+        <section id="page-profile" class="hidden">
+          <div class="heading">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <button type="button" class="btn" onclick="go('employees')">← Back to Employee Register</button>
+              <div>
+                <h1>Employee Personnel Profile</h1>
+                <p>Complete 360° biodata, timesheet entry, attendance, leave history, uniform issues, training, payroll &amp; emergency contacts.</p>
+              </div>
+            </div>
+            <div class="actions" id="profileHeaderActions"></div>
+          </div>
+          <div id="profileContainer"></div>
+        </section>
+
+        <!-- MAIN HOUR ENTRY TALLY SHEET -->
+        <section id="page-timesheets" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Main Hour Entry Tally Sheet</h1>
+              <p>Centralized attendance &amp; shift hour tally sheet linked directly to Employee Personnel Profiles and Payroll PPE cycles.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('timesheets')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('timesheets')">+ Add Hour Entry</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-timesheets" placeholder="Search Employee ID, name, post/location, pay period (PPE), shift…" oninput="renderTable('timesheets')">
+              <select id="filter-timesheets" onchange="renderTable('timesheets')">
+                <option value="">All Verification Statuses</option>
+                <option>Submitted</option>
+                <option>Verified</option>
+                <option>Approved</option>
+                <option>Declined</option>
+              </select>
+            </div>
+            <div id="table-timesheets"></div>
+            <div class="panelbody small muted" id="count-timesheets"></div>
+          </div>
+        </section>
+
+        <section id="page-applications" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Applications &amp; Recruitment</h1>
+              <p>Candidate screening, clearances, interview scoring, and onboarding pipeline.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('applications')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('applications')">+ Add Applicant</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-applications" placeholder="Search applicant name, ID, role, residence…" oninput="renderTable('applications')">
+              <select id="filter-applications" onchange="renderTable('applications')">
+                <option value="">All Application Statuses</option>
+                <option>New</option>
+                <option>Shortlisted</option>
+                <option>Interview</option>
+                <option>Recommended</option>
+                <option>Hired</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+            <div id="table-applications"></div>
+            <div class="panelbody small muted" id="count-applications"></div>
+          </div>
+        </section>
+
+        <section id="page-leave" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Employee Leave Register</h1>
+              <p>Tracks Annual, Sick, Emergency, Compassionate, and other leave forms with auto-linked employee biodata.
+              </p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('leave')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('leave')">+ Record Leave</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-leave" placeholder="Search employee name, ID, leave type, location…" oninput="renderTable('leave')">
+              <select id="filter-leave" onchange="renderTable('leave')">
+                <option value="">All Approval Statuses</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Declined</option>
+                <option>Completed</option>
+              </select>
+            </div>
+            <div id="table-leave"></div>
+            <div class="panelbody small muted" id="count-leave"></div>
+          </div>
+        </section>
+
+        <section id="page-exits" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Employee Exit / Leavers</h1>
+              <p>Resignations, terminations, final exit payments, PPE clearance, and handover tracking.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('exits')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('exits')">+ Record Exit</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-exits" placeholder="Search employee ID, name, department, exit mode…" oninput="renderTable('exits')">
+            </div>
+            <div id="table-exits"></div>
+            <div class="panelbody small muted" id="count-exits"></div>
+          </div>
+        </section>
+
+        <section id="page-training" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Training Records</h1>
+              <p>Completed courses, certifications, inductions, and provider records.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('training')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('training')">+ Add Training</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-training" placeholder="Search employee, course, provider…" oninput="renderTable('training')">
+            </div>
+            <div id="table-training"></div>
+            <div class="panelbody small muted" id="count-training"></div>
+          </div>
+        </section>
+
+        <section id="page-roster" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Training Roster</h1>
+              <p>Scheduled upcoming training sessions and guard attendance rosters.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('roster')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('roster')">+ Add Roster Entry</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-roster" placeholder="Search employee, course, venue…" oninput="renderTable('roster')">
+            </div>
+            <div id="table-roster"></div>
+            <div class="panelbody small muted" id="count-roster"></div>
+          </div>
+        </section>
+
+        <section id="page-uniforms" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Uniforms &amp; PPE Issue Register</h1>
+              <p>Track guard uniforms, boots, belts, radios, and personal protective equipment.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('uniforms')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('uniforms')">+ Issue Uniform / PPE</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-uniforms" placeholder="Search employee, item, size…" oninput="renderTable('uniforms')">
+            </div>
+            <div id="table-uniforms"></div>
+            <div class="panelbody small muted" id="count-uniforms"></div>
+          </div>
+        </section>
+
+        <section id="page-payroll" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Salary &amp; Pay Query Register</h1>
+              <p>Track fortnightly pay periods (PPE), payable days, pay queries, and disbursement approvals.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('payroll')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('payroll')">+ Add Pay Record</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-payroll" placeholder="Search employee, pay period (PPE), reference…" oninput="renderTable('payroll')">
+            </div>
+            <div id="table-payroll"></div>
+            <div class="panelbody small muted" id="count-payroll"></div>
+          </div>
+        </section>
+
+        <section id="page-accommodation" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Staff Accommodation Keys</h1>
+              <p>Track camp/barracks room keys and accommodation assets issued to staff.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('accommodation')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('accommodation')">+ Add Key Record</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-accommodation" placeholder="Search employee, location, key number…" oninput="renderTable('accommodation')">
+            </div>
+            <div id="table-accommodation"></div>
+            <div class="panelbody small muted" id="count-accommodation"></div>
+          </div>
+        </section>
+
+        <section id="page-guardians" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Guardian &amp; Emergency Contacts</h1>
+              <p>Next-of-kin and emergency contact directory linked to Employee IDs.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" onclick="exportCSV('guardians')">Export CSV</button>
+              <button type="button" class="btn primary editor-only hidden" onclick="openNewModal('guardians')">+ Add Contact</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="toolbar">
+              <input id="search-guardians" placeholder="Search employee, guardian name, phone…" oninput="renderTable('guardians')">
+            </div>
+            <div id="table-guardians"></div>
+            <div class="panelbody small muted" id="count-guardians"></div>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="page-reports" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Reports &amp; CSV Exports</h1>
+              <p>Export any HRIS module to CSV for Microsoft Excel or download a complete JSON system snapshot.</p>
+            </div>
+            <button type="button" class="btn primary" onclick="exportBackup()">⬇ Download Full JSON Backup</button>
+          </div>
+          <div class="grid-3" id="reportCards"></div>
+        </section>
+
+        <!-- DATA & MIGRATION -->
+        <section id="page-data" class="hidden">
+          <div class="heading">
+            <div>
+              <h1>Data Management &amp; Migration</h1>
+              <p>Manage registered portal users, import CSV datasets, restore JSON backups, or reset sample data.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Registered Portal Users</h3>
+              <span class="pill" id="registeredUsersCount">0 Users</span>
+            </div>
+            <div id="registeredUsersTable"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panelhead">
+                <h3>System Backup &amp; Restore</h3>
+              </div>
+              <div class="panelbody">
+                <p class="muted">Save a complete JSON backup of all HRIS tables or restore from an existing backup file.
+                </p>
+                <div class="actions">
+                  <button type="button" class="btn primary" onclick="exportBackup()">Download JSON Backup</button>
+                  <label class="btn admin-only hidden">
+                    Restore JSON Backup
+                    <input type="file" class="hidden" accept=".json,application/json" onchange="restoreBackup(event)">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelhead">
+                <h3>Import CSV Data</h3>
+              </div>
+              <div class="panelbody">
+                <div class="field" style="margin-bottom:12px">
+                  <label>Target Module</label>
+                  <select id="importKind">
+                    <option value="employees">Employee Register</option>
+                    <option value="timesheets">Main Hour Entry Tally Sheet</option>
+                    <option value="applications">Applications</option>
+                    <option value="leave">Employee Leave</option>
+                    <option value="exits">Employee Exits</option>
+                    <option value="training">Training Records</option>
+                    <option value="roster">Training Roster</option>
+                    <option value="uniforms">Uniforms &amp; PPE</option>
+                    <option value="payroll">Salary &amp; Pay Queries</option>
+                    <option value="accommodation">Accommodation Keys</option>
+                    <option value="guardians">Guardian Contacts</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:12px">
+                  <label>CSV File</label>
+                  <input type="file" id="csvFile" accept=".csv,text/csv">
+                </div>
+                <button type="button" class="btn primary editor-only hidden" onclick="importCSV()">Import CSV Rows</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel admin-only hidden">
+            <div class="panelhead">
+              <h3>Database Reset Options</h3>
+            </div>
+            <div class="panelbody">
+              <p class="muted">Reset to the pre-loaded Ultimax sample dataset (21 leave records &amp; linked employees)
+                or wipe all records clean.</p>
+              <div class="actions">
+                <button type="button" class="btn" onclick="resetToSeedData()">Restore Default Ultimax Dataset</button>
+                <button type="button" class="btn danger" onclick="clearAllData()">Clear All Records</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- RECORD ADD / EDIT / VIEW MODAL -->
+  <div class="modalback" id="recordModal">
+    <div class="modal">
+      <div class="modalhead">
+        <h3 id="modalTitle">Record</h3>
+        <button class="x" type="button" onclick="closeRecordModal()">×</button>
+      </div>
+      <form id="recordForm" onsubmit="saveRecord(event)">
+        <div class="modalbody" id="modalBody"></div>
+        <div class="modalfoot" id="modalFoot"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div class="modalback" id="loginModal">
+    <div class="modal" style="width:min(400px,100%)">
+      <div class="modalhead">
+        <h3>Administrator Authentication</h3>
+        <button class="x" type="button" onclick="closeLoginModal()">×</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="modalbody">
+          <p class="small muted" style="margin-top:0">Unlock full administrator controls including record deletion, CSV import, and backup restore.</p>
+          <div class="field">
+            <label>Admin Password</label>
+            <input type="password" id="adminPwd" required placeholder="Enter password (default: admin123)">
+          </div>
+        </div>
+        <div class="modalfoot">
+          <button type="button" class="btn" onclick="closeLoginModal()">Cancel</button>
+          <button type="submit" class="btn primary">Unlock HRIS</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'uss_hris_v35';
+    const USERS_STORAGE_KEY = 'uss_hris_registered_users_v1';
+    const USER_SESSION_KEY = 'uss_hris_active_user_v1';
+    const ADMIN_PASS = 'admin123';
+
+    let isAdmin = false;
+    let currentUser = null;
+    let currentPage = 'dashboard';
+    let activeProfileId = null;
+    let activeProfileTab = 'timesheets';
+    let activeDepartmentFilter = '';
+    let modalContext = null;
+    let pendingPhoto = '';
+
+    const DEPARTMENTS = [
+      { name: 'Operations', icon: '🛡', desc: 'Field Security, Escorts & Command' },
+      { name: 'Chauffeur', icon: '🚘', desc: 'Executive & Fleet Chauffeur Services' },
+      { name: 'Human Resource', icon: '👥', desc: 'Recruitment, Welfare & Industrial HR' },
+      { name: 'Logistics', icon: '📦', desc: 'Uniforms, PPE, Fleet & Supply Chain' },
+      { name: 'Finance', icon: '💰', desc: 'Payroll, Accounts & Billing' },
+      { name: 'ICT', icon: '💻', desc: 'Systems, Radio Comms & Tech Support' },
+      { name: 'Admin', icon: '📋', desc: 'Office Administration & Records' },
+      { name: 'Client Relation', icon: '🤝', desc: 'Client Liaison & Account Management' },
+      { name: 'Governance', icon: '⚖', desc: 'Compliance, Risk, Audit & Legal' }
+    ];
+
+    const DEPARTMENT_NAMES = DEPARTMENTS.map(d => d.name);
+
+    const PROVINCES = [
+      'Bougainville', 'Central', 'Chimbu', 'East New Britain', 'East Sepik',
+      'Eastern Highlands', 'Enga', 'Gulf', 'Hela', 'Jiwaka', 'Madang', 'Manus',
+      'Milne Bay', 'Morobe', 'New Ireland', 'Oro', 'Port Moresby (NCD)', 'Sandaun',
+      'Southern Highlands', 'West New Britain', 'Western'
+    ];
+
+    const LINKED_MODULES = new Set(['timesheets', 'leave', 'exits', 'training', 'roster', 'uniforms', 'payroll', 'accommodation', 'guardians']);
+
+    const SCHEMA = {
+      employees: {
+        title: 'Employee Biodata',
+        fields: [
+          ['photo', 'Profile Photo', 'photo'],
+          ['id', 'Employee ID', 'text', 1],
+          ['firstName', 'First Name', 'text', 1],
+          ['lastName', 'Last Name', 'text', 1],
+          ['title', 'Position / Job Title', 'text', 1],
+          ['department', 'Department', 'select', 0, DEPARTMENT_NAMES],
+          ['callSign', 'Call Sign', 'text'],
+          ['workLocation', 'Work Location', 'text'],
+          ['supervisor', 'Supervisor', 'text'],
+          ['startDate', 'Start Date', 'date'],
+          ['exitDate', 'Exit Date', 'date'],
+          ['status', 'Employment Status', 'select', 1, ['Active', 'On Leave', 'Resigned', 'Terminated', 'Abandoned', 'Inactive', 'AWOL']],
+          ['currentRate', 'Current Pay Rate (PGK)', 'number'],
+          ['numberOfYears', 'Years of Service', 'number'],
+          ['phone', 'Mobile Number', 'tel'],
+          ['email', 'Email Address', 'email'],
+          ['gender', 'Gender', 'select', 0, ['Male', 'Female']],
+          ['birthDate', 'Date of Birth', 'date'],
+          ['maritalStatus', 'Marital Status', 'select', 0, ['Single', 'Married', 'Divorced', 'Widowed']],
+          ['homeProvince', 'Home Province', 'select', 0, PROVINCES],
+          ['homeDistrict', 'Home District', 'text'],
+          ['homeLlg', 'Home LLG / Ward', 'text'],
+          ['highestInstitution', 'Highest Institution', 'text'],
+          ['certificateAttained', 'Certificate Attained', 'text'],
+          ['bankName', 'Bank Name & Branch', 'text'],
+          ['accountName', 'Bank Account Name', 'text'],
+          ['accountNumber', 'Bank Account Number', 'text'],
+          ['daysPresent', 'Days Present', 'number'],
+          ['daysAbsent', 'Days Absent', 'number'],
+          ['currentResidence', 'Current Residence', 'textarea'],
+          ['notes', 'HR Notes', 'textarea']
+        ],
+        columns: [
+          ['photo', 'Photo'], ['id', 'Employee ID'], ['fullName', 'Full Name'], ['title', 'Position'],
+          ['department', 'Department'], ['workLocation', 'Location'], ['phone', 'Mobile'],
+          ['daysPresent', 'Present'], ['daysAbsent', 'Absent'], ['status', 'Status']
+        ]
+      },
+      timesheets: {
+        title: 'Hour Entry Tally Record',
+        fields: [
+          ['id', 'Timesheet Entry ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Profile)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['workLocation', 'Post / Work Location', 'text'],
+          ['shiftDate', 'Shift Date', 'date', 1],
+          ['payPeriod', 'Pay Period (PPE #)', 'text'],
+          ['shiftType', 'Shift Type', 'select', 1, ['Day Shift (12h)', 'Night Shift (12h)', 'Standard Admin (8h)', 'Escort / Special Duty', 'Rest Day / Overtime']],
+          ['timeIn', 'Time In', 'time', 1],
+          ['timeOut', 'Time Out', 'time', 1],
+          ['regularHours', 'Regular Hours', 'number', 1],
+          ['overtimeHours', 'Overtime Hours', 'number'],
+          ['totalHours', 'Total Hours Worked', 'number', 1],
+          ['status', 'Verification Status', 'select', 1, ['Submitted', 'Verified', 'Approved', 'Declined']],
+          ['verifiedBy', 'Verified / Supervisor By', 'text'],
+          ['notes', 'Shift Remarks / Duty Log', 'textarea']
+        ],
+        columns: [
+          ['id', 'Entry ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['workLocation', 'Post / Location'], ['shiftDate', 'Date'], ['payPeriod', 'PPE #'],
+          ['shiftType', 'Shift'], ['timeIn', 'In'], ['timeOut', 'Out'],
+          ['regularHours', 'Reg Hrs'], ['overtimeHours', 'OT Hrs'], ['totalHours', 'Total Hrs'],
+          ['status', 'Status']
+        ]
+      },
+      applications: {
+        title: 'Applicant',
+        fields: [
+          ['id', 'Application ID', 'text', 1],
+          ['fullName', 'Full Name', 'text', 1],
+          ['date', 'Application Date', 'date'],
+          ['status', 'Status', 'select', 1, ['New', 'Shortlisted', 'Interview', 'Recommended', 'Hired', 'Rejected']],
+          ['role', 'Position Applied For', 'text'],
+          ['education', 'Education / Qualification', 'text'],
+          ['phone', 'Mobile Number', 'tel'],
+          ['email', 'Email Address', 'email'],
+          ['residence', 'Current Residence', 'text'],
+          ['origin', 'Province of Origin', 'select', 0, PROVINCES],
+          ['age', 'Age', 'number'],
+          ['policeClearance', 'Police Clearance', 'select', 0, ['Not Checked', 'Pending', 'Yes', 'No']],
+          ['medicalClearance', 'Medical Clearance', 'select', 0, ['Not Checked', 'Pending', 'Yes', 'No']],
+          ['licenseType', 'Driver License Class / Type', 'text'],
+          ['licenseNumber', 'License Number', 'text'],
+          ['experience', 'Relevant Experience', 'textarea'],
+          ['recommendation', 'Panel Recommendation', 'textarea']
+        ],
+        columns: [
+          ['id', 'App ID'], ['fullName', 'Applicant Name'], ['role', 'Position'], ['date', 'Applied Date'],
+          ['policeClearance', 'Police'], ['medicalClearance', 'Medical'], ['status', 'Status']
+        ]
+      },
+      leave: {
+        title: 'Leave Application',
+        fields: [
+          ['id', 'Leave Record ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['firstName', 'First Name', 'text', 1],
+          ['lastName', 'Last Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['workLocation', 'Work Location', 'text'],
+          ['supervisor', 'Supervisor', 'text'],
+          ['leaveMode', 'Leave Type', 'select', 1, ['Annual', 'Sick', 'Emergency', 'Compassionate', 'Casual', 'Long Service', 'Maternity', 'Paternity', 'Education', 'Other']],
+          ['leaveStartDate', 'Leave Start Date', 'date', 1],
+          ['dueDate', 'Leave End Date', 'date', 1],
+          ['totalDays', 'Total Days', 'number', 1],
+          ['approvedDays', 'Approved Days', 'number'],
+          ['approvedHours', 'Approved Hours', 'number'],
+          ['annualBalance', 'Accrued Annual Leave Bal.', 'number'],
+          ['sickBalance', 'Accrued Sick Leave Bal.', 'number'],
+          ['status', 'Approval Status', 'select', 1, ['Pending', 'Approved', 'Declined', 'Completed']],
+          ['approvedBy', 'Reviewed / Approved By', 'text'],
+          ['reason', 'Reason for Leave', 'textarea'],
+          ['notes', 'HR / Office Remarks & Source File', 'textarea']
+        ],
+        columns: [
+          ['id', 'Leave ID'], ['employeeId', 'Emp ID'], ['firstName', 'First Name'],['lastName', 'Last Name'],
+          ['position', 'Position'], ['workLocation', 'Location'], ['leaveMode', 'Leave Type'],
+          ['leaveStartDate', 'Start Date'], ['dueDate', 'End Date'], ['totalDays', 'Days'], ['status', 'Status']
+        ]
+      },
+      exits: {
+        title: 'Employee Exit Record',
+        fields: [
+          ['id', 'Exit Record ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['workLocation', 'Work Location', 'text'],
+          ['exitDate', 'Exit Date', 'date', 1],
+          ['exitMode', 'Exit Mode', 'select', 1, ['Resignation', 'Termination', 'End of Contract', 'Retirement', 'Abandonment / AWOL', 'Transfer']],
+          ['exitPayment', 'Exit Payment Status', 'select', 0, ['Pending', 'Approved', 'Paid', 'Not Applicable']],
+          ['amountPaid', 'Final Amount Paid (PGK)', 'number'],
+          ['paidDays', 'Paid Days', 'number'],
+          ['ppeReturned', 'Uniforms & PPE Returned?', 'select', 0, ['Yes - Complete', 'Partial', 'No - Outstanding', 'N/A']],
+          ['approverName', 'Approved By', 'text'],
+          ['reason', 'Reason for Exit', 'textarea'],
+          ['notes', 'Handover Notes', 'textarea']
+        ],
+        columns: [
+          ['id', 'Exit ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['position', 'Position'], ['exitDate', 'Exit Date'], ['exitMode', 'Exit Mode'], ['exitPayment', 'Payment']
+        ]
+      },
+      training: {
+        title: 'Training Record',
+        fields: [
+          ['id', 'Training ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['course', 'Course / Training Title', 'text', 1],
+          ['provider', 'Training Provider', 'text'],
+          ['startDate', 'Start Date', 'date'],
+          ['completionDate', 'Completion Date', 'date'],
+          ['status', 'Status', 'select', 1, ['Pending', 'In Progress', 'Completed', 'Cancelled']],
+          ['certificate', 'Certificate Ref #', 'text'],
+          ['notes', 'Notes', 'textarea']
+        ],
+        columns: [
+          ['id', 'ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['course', 'Course'], ['provider', 'Provider'], ['completionDate', 'Completed'], ['status', 'Status']
+        ]
+      },
+      roster: {
+        title: 'Training Roster Entry',
+        fields: [
+          ['id', 'Roster ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['workLocation', 'Work Location', 'text'],
+          ['course', 'Scheduled Training', 'text', 1],
+          ['provider', 'Venue / Provider', 'text'],
+          ['startDate', 'Start Date', 'date', 1],
+          ['endDate', 'End Date', 'date'],
+          ['status', 'Roster Status', 'select', 1, ['Planned', 'Confirmed', 'Attended', 'Absent', 'Completed']],
+          ['notes', 'Notes', 'textarea']
+        ],
+        columns: [
+          ['id', 'Roster ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['course', 'Training'], ['provider', 'Venue'], ['startDate', 'Date'], ['status', 'Status']
+        ]
+      },
+      uniforms: {
+        title: 'Uniform & PPE Issue',
+        fields: [
+          ['id', 'Issue ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['item', 'Uniform / PPE Item', 'text', 1],
+          ['size', 'Size', 'text'],
+          ['quantity', 'Quantity', 'number', 1],
+          ['issueDate', 'Issue Date', 'date', 1],
+          ['returnDate', 'Return Date', 'date'],
+          ['issuedBy', 'Issued By', 'text'],
+          ['notes', 'Condition / Notes', 'textarea']
+        ],
+        columns: [
+          ['id', 'Issue ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['item', 'Item'], ['size', 'Size'], ['quantity', 'Qty'], ['issueDate', 'Issued Date']
+        ]
+      },
+      payroll: {
+        title: 'Salary / Pay Query Record',
+        fields: [
+          ['id', 'Record ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['department', 'Department', 'text'],
+          ['payPeriod', 'Pay Period (PPE #)', 'text', 1],
+          ['payableDays', 'Payable Days', 'number'],
+          ['amountDue', 'Amount Due (PGK)', 'number'],
+          ['amountPaid', 'Amount Paid (PGK)', 'number'],
+          ['paymentDate', 'Payment Date', 'date'],
+          ['status', 'Payment Status', 'select', 1, ['Pending', 'Processing', 'Paid', 'On Hold']],
+          ['approvedBy', 'Approved By', 'text'],
+          ['notes', 'Pay Query / Remarks', 'textarea']
+        ],
+        columns: [
+          ['id', 'ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['payPeriod', 'PPE #'], ['payableDays', 'Days'], ['amountDue', 'Due (PGK)'], ['status', 'Status']
+        ]
+      },
+      accommodation: {
+        title: 'Accommodation Key Record',
+        fields: [
+          ['id', 'Record ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['location', 'Barracks / Location', 'text', 1],
+          ['keyNumber', 'Room / Key Number', 'text', 1],
+          ['issuedDate', 'Date Issued', 'date'],
+          ['returnedDate', 'Date Returned', 'date'],
+          ['status', 'Status', 'select', 1, ['Issued', 'Returned', 'Lost', 'Damaged']],
+          ['notes', 'Notes', 'textarea']
+        ],
+        columns: [
+          ['id', 'ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['location', 'Location'], ['keyNumber', 'Key #'], ['issuedDate', 'Issued'], ['status', 'Status']
+        ]
+      },
+      guardians: {
+        title: 'Guardian / Emergency Contact',
+        fields: [
+          ['id', 'Contact ID', 'text', 1],
+          ['employeeId', 'Employee ID (Auto-Links Biodata)', 'text', 1],
+          ['employeeName', 'Employee Name', 'text', 1],
+          ['position', 'Position', 'text'],
+          ['guardianName', 'Guardian / Next of Kin Name', 'text', 1],
+          ['relationship', 'Relationship', 'text'],
+          ['phone', 'Primary Phone', 'tel', 1],
+          ['alternatePhone', 'Alternate Phone', 'tel'],
+          ['address', 'Residential Address', 'textarea']
+        ],
+        columns: [
+          ['id', 'ID'], ['employeeId', 'Emp ID'], ['employeeName', 'Employee Name'],
+          ['guardianName', 'Guardian Name'], ['relationship', 'Relationship'], ['phone', 'Phone']
+        ]
+      }
+    };
+
+    const TITLES = {
+      dashboard: 'Workforce Overview',
+      auth: 'User Login & Sign Up',
+      employees: 'Employee Register (Biodata)',
+      profile: 'Employee Personnel Profile',
+      timesheets: 'Main Hour Entry Tally Sheet',
+      applications: 'Applications & Recruitment',
+      leave: 'Employee Leave Register',
+      exits: 'Employee Exit / Leavers',
+      training: 'Training Records',
+      roster: 'Training Roster',
+      uniforms: 'Uniforms & PPE Issue Register',
+      payroll: 'Salary & Pay Query Register',
+      accommodation: 'Staff Accommodation Keys',
+      guardians: 'Guardian & Emergency Contacts',
+      reports: 'Reports & CSV Exports',
+      data: 'Data Management & Migration'
+    };
+
+    function getSeedData() {
+      return {
+        employees: [
+          { id: '260411-170', firstName: 'Lumbi', lastName: 'Akus', title: 'Static Guard', department: 'Operations', workLocation: 'Port Moresby', status: 'Active', daysPresent: 22, daysAbsent: 2, notes: 'Probationary static guard' },
+          { id: 'EMP-AIYA', firstName: 'Andrew', lastName: 'Aiya', title: 'Driver', department: 'Operations', workLocation: 'M-10', supervisor: 'Michael Ekali', phone: '71245635', email: 'andnewcrya018@gmail.com', status: 'Active', daysPresent: 20, daysAbsent: 1 },
+          { id: '240512-180', firstName: 'Andrew', lastName: 'Konaimb', title: 'Location Supervisor', department: 'Operations', workLocation: 'Juliet 3 (J3)', phone: '7045426', status: 'Active', numberOfYears: 2, daysPresent: 24, daysAbsent: 0 },
+          { id: '251022-229', firstName: 'Andrew', lastName: 'Kosi', title: 'Static Guard', department: 'Operations', workLocation: 'Mike-MG', phone: '73397576', status: 'Active', daysPresent: 23, daysAbsent: 0 },
+          { id: 'EMP-SARU', firstName: 'A.', lastName: 'Sarusant', title: 'TCI', department: 'Transport', workLocation: '4B', supervisor: 'Fet Gy', status: 'Active', daysPresent: 22, daysAbsent: 0 },
+          { id: '250502-097', firstName: 'Anna', lastName: 'Lesi', title: 'Team Leader', department: 'Operations', workLocation: 'Kilo-Base', supervisor: 'Donley Kopa', phone: '83627753', status: 'Active', daysPresent: 24, daysAbsent: 0 },
+          { id: '200802-021', firstName: 'Arnold', lastName: 'Jowah', title: '2IC', department: 'Operations', workLocation: 'Bravo 3', phone: '72080259', email: 'jonak9608@gmail.com', status: 'Active', numberOfYears: 3, daysPresent: 24, daysAbsent: 0, notes: 'Also listed as Arnold Jonah on earlier Bravo 2 form' },
+          { id: '20260304-00861', firstName: 'Charlie', lastName: 'Angu', title: 'Escort Officer', department: 'Operations', callSign: 'ECHO #7', workLocation: 'Standlock @ MCH MCC', supervisor: 'Joash Paru Pamulje', phone: '724609304', status: 'Active', daysPresent: 18, daysAbsent: 1 },
+          { id: '240304-068', firstName: 'Charlie', lastName: 'Paul', title: 'Romeo 4 - Radio Operator', department: 'Command & Control Centre', callSign: 'Romeo 4', workLocation: 'Kilo-Base', supervisor: 'Crow 1', status: 'Active', numberOfYears: 2, daysPresent: 24, daysAbsent: 0 },
+          { id: '072', firstName: 'Chris', lastName: 'Gaibu', title: 'Guard', department: 'Operations', workLocation: 'Mike (2)', status: 'Active', numberOfYears: 2, daysPresent: 22, daysAbsent: 0 },
+          { id: '024', firstName: 'Dalcy', lastName: 'Iparun', title: 'Data Entry', department: 'Chauffeur / Admin', workLocation: 'Kilobase', phone: '70272740', email: 'chauffers3@ultimax.com.pg', status: 'Active', daysPresent: 24, daysAbsent: 0, notes: 'Also referenced under ID 624 on March 2026 emergency leave' },
+          { id: '220421-015', firstName: 'Daniel', lastName: 'Kamane', title: '2IC', department: 'Operations', workLocation: 'Kilo #5', supervisor: 'Donley Kopa', phone: '74914632', email: 'danielkamane.ko@gmail.com', status: 'Active', numberOfYears: 4, daysPresent: 24, daysAbsent: 0 },
+          { id: '027', firstName: 'Darissila', lastName: 'Tpara', title: 'OIC', department: 'Operations', workLocation: 'Kilo Base', status: 'Active', numberOfYears: 2, daysPresent: 23, daysAbsent: 0, notes: 'Also spelled Darusila Ipara on sick leave record' }
+        ],
+        timesheets: [
+          { id: 'TS-001', employeeId: '240512-180', employeeName: 'Andrew Konaimb', position: 'Location Supervisor', department: 'Operations', workLocation: 'Juliet 3 (J3)', shiftDate: '2026-12-01', payPeriod: 'PPE #25', shiftType: 'Day Shift (12h)', timeIn: '06:00', timeOut: '18:00', regularHours: 8, overtimeHours: 4, totalHours: 12, status: 'Approved', verifiedBy: 'Operations Command', notes: 'Full 12h supervisory watch at Juliet 3' },
+          { id: 'TS-002', employeeId: '200802-021', employeeName: 'Arnold Jowah', position: '2IC', department: 'Operations', workLocation: 'Bravo 3', shiftDate: '2026-12-01', payPeriod: 'PPE #25', shiftType: 'Night Shift (12h)', timeIn: '18:00', timeOut: '06:00', regularHours: 8, overtimeHours: 4, totalHours: 12, status: 'Verified', verifiedBy: 'Donley Kopa', notes: 'Night perimeter patrol & handover completed' },
+          { id: 'TS-003', employeeId: '024', employeeName: 'Dalcy Iparun', position: 'Data Entry', department: 'Chauffeur / Admin', workLocation: 'Kilobase', shiftDate: '2026-12-02', payPeriod: 'PPE #25', shiftType: 'Standard Admin (8h)', timeIn: '08:00', timeOut: '17:00', regularHours: 8, overtimeHours: 1, totalHours: 9, status: 'Approved', verifiedBy: 'HR Officer', notes: 'Chauffeur dispatch & payroll tally reconciliation' },
+          { id: 'TS-004', employeeId: '260411-170', employeeName: 'Lumbi Akus', position: 'Static Guard', department: 'Operations', workLocation: 'Port Moresby', shiftDate: '2026-12-02', payPeriod: 'PPE #25', shiftType: 'Day Shift (12h)', timeIn: '06:00', timeOut: '18:00', regularHours: 8, overtimeHours: 4, totalHours: 12, status: 'Submitted', verifiedBy: '', notes: 'Gate access control post' }
+        ],
+        applications: [
+          { id: 'APP-2026-001', fullName: 'Nelson Leo', date: '2026-10-15', status: 'Shortlisted', role: 'IT & Operations Support', residence: 'Boroko, Port Moresby', origin: 'Port Moresby (NCD)', policeClearance: 'Yes', medicalClearance: 'Yes', experience: 'Certified ICT & administrative specialist' }
+        ],
+        leave: [
+          { id: 'LV-001', employeeId: '260411-170', firstName: 'Lumbi', lastName: 'Akus', employeeName: 'Lumbi Akus', position: 'Static Guard', department: 'Operations', workLocation: 'Port Moresby', leaveMode: 'Sick', leaveStartDate: '2026-05-19', dueDate: '2026-05-21', totalDays: 2, status: 'Declined', approvedBy: 'Joseph Anton', reason: 'Infected sore & mild fever (6-Mile Clinic)', notes: 'AKUS LUMBI SICK LEAVE_190526.pdf — Not eligible for paid sick leave; recorded only' },
+          { id: 'LV-002', employeeId: 'EMP-AIYA', firstName: 'Andrew', lastName: 'Aiya', employeeName: 'Andrew Aiya', position: 'Driver', department: 'Operations', workLocation: 'M-10', supervisor: 'Michael Ekali', leaveMode: 'Sick', leaveStartDate: '2026-05-04', dueDate: '2026-05-10', totalDays: 7, status: 'Pending', approvedBy: 'P. Mondo / S. Waingi', reason: 'Back ache and pain', notes: 'ANDREW AIYA SL.pdf — Medical certificate attached' },
+          { id: 'LV-003', employeeId: '240512-180', firstName: 'Andrew', lastName: 'Konaimb', employeeName: 'Andrew Konaimb', position: 'Location Supervisor', department: 'Operations', workLocation: 'Juliet 3', leaveMode: 'Annual', leaveStartDate: '2026-05-24', dueDate: '2026-06-08', totalDays: 14, status: 'Approved', approvedBy: 'P. Kulin / S. Waingi', reason: 'Annual Leave 2026', notes: 'Andrew Konamb AL 2026.pdf' },
+          { id: 'LV-004', employeeId: '240512-180', firstName: 'Andrew', lastName: 'Konambi', employeeName: 'Andrew Konambi', position: 'Static Guard', department: 'Operations', workLocation: 'Juliet 3 (J3)', leaveMode: 'Annual', leaveStartDate: '2025-09-08', dueDate: '2025-09-21', totalDays: 14, approvedDays: 14, status: 'Completed', approvedBy: 'Shirley Som Book', reason: 'Continuous 2 years service', notes: 'ANDREW KONAMB LEAVE APPLICATION.pdf' },
+          { id: 'LV-005', employeeId: '251022-229', firstName: 'Andrew', lastName: 'Kosi', employeeName: 'Andrew Kosi', position: 'Static Guard', department: 'Operations', workLocation: 'Mike-MG', leaveMode: 'Annual', leaveStartDate: '2026-10-22', dueDate: '2026-11-04', totalDays: 14, approvedDays: 14, status: 'Approved', approvedBy: 'Kone Punje / J. Anh', reason: 'Annual Leave', notes: 'ANDREW KOSI AL.pdf' },
+          { id: 'LV-006', employeeId: 'EMP-SARU', firstName: 'A.', lastName: 'Sarusant', employeeName: 'A. Sarusant', position: 'TCI', department: 'Transport', workLocation: '4B', supervisor: 'Fet Gy', leaveMode: 'Compassionate', leaveStartDate: '2026-10-02', dueDate: '2026-10-05', totalDays: 3, approvedDays: 3, status: 'Approved', approvedBy: 'Joseph Anta', reason: 'Funeral / Compassionate Leave', notes: 'Andrew.leaveapplication.pdf' },
+          { id: 'LV-007', employeeId: '250502-097', firstName: 'Anna', lastName: 'Lesi', employeeName: 'Anna Lesi', position: 'Team Leader', department: 'Operations', workLocation: 'Kilo-Base', supervisor: 'Donley Kopa', leaveMode: 'Annual', leaveStartDate: '2026-05-04', dueDate: '2026-05-17', totalDays: 14, approvedDays: 14, status: 'Approved', approvedBy: 'Shirley Sum Bolok', reason: 'Annual Leave', notes: 'Anna Lesi.pdf' },
+          { id: 'LV-008', employeeId: '200802-021', firstName: 'Arnold', lastName: 'Jonah', employeeName: 'Arnold Jonah', position: 'Static Guard', department: 'Operations', workLocation: 'Bravo 2', leaveMode: 'Annual', leaveStartDate: '2026-09-21', dueDate: '2026-10-04', totalDays: 14, approvedDays: 14, status: 'Approved', approvedBy: 'Kone Punje / J. Anta', reason: '3-year annual leave reapplication', notes: 'ARNOLD JONAH AL.pdf' },
+          { id: 'LV-009', employeeId: '200802-021', firstName: 'Arnold', lastName: 'Jowah', employeeName: 'Arnold Jowah', position: '2IC', department: 'Operations', workLocation: 'Bravo 3', leaveMode: 'Annual', leaveStartDate: '2026-11-02', dueDate: '2026-11-15', totalDays: 14, approvedDays: 14, approvedHours: 168, status: 'Approved', approvedBy: 'Elizabeth Now / S. Wang', reason: 'Annual Leave (PPE #23)', notes: 'Arnold Jonah.pdf / Arnold Jowah.pdf' },
+          { id: 'LV-010', employeeId: '20260304-00861', firstName: 'Charlie', lastName: 'Angu', employeeName: 'Charlie Angu', position: 'Escort Officer', department: 'Operations', workLocation: 'Standlock @ MCH MCC', supervisor: 'Joash Paru Pamulje', leaveMode: 'Sick', leaveStartDate: '2026-03-15', dueDate: '2026-03-16', totalDays: 1, status: 'Declined', approvedBy: 'Shirley Sombolok', reason: 'Fever & headache (PNG Family Health MC)', notes: 'CHARLIE ANGU SL_230326.pdf — Probationary employee not eligible for paid sick leave; Resumption #25-001 attached' },
+          { id: 'LV-011', employeeId: '240304-068', firstName: 'Charlie', lastName: 'Paul', employeeName: 'Charlie Paul', position: 'Romeo 4 - Radio Operator', department: 'Command & Control Centre', workLocation: 'Kilo-Base', leaveMode: 'Annual', leaveStartDate: '2025-03-04', dueDate: '2025-03-17', totalDays: 14, approvedDays: 14, status: 'Completed', approvedBy: 'David Kwang', reason: 'Annual Leave', notes: 'Charlie Paul.pdf' },
+          { id: 'LV-012', employeeId: '072', firstName: 'Chris', lastName: 'Gaibu', employeeName: 'Chris Gaibu', position: 'Guard', department: 'Operations', workLocation: 'Mike (2)', leaveMode: 'Compassionate', leaveStartDate: '2025-09-08', dueDate: '2025-09-13', totalDays: 5, approvedDays: 5, status: 'Completed', approvedBy: 'Martin Kambi', reason: 'Bereavement - nephew passed away', notes: 'CHRIS GAIBU LEAVE APPLICATION.pdf' },
+          { id: 'LV-013', employeeId: '024', firstName: 'Dalcy', lastName: 'Iparun', employeeName: 'Dalcy Iparun', position: 'Data Entry', department: 'Chauffeur', workLocation: 'Kilobase', leaveMode: 'Emergency', leaveStartDate: '2026-04-15', dueDate: '2026-04-19', totalDays: 4, approvedHours: 48, annualBalance: 28, status: 'Approved', approvedBy: 'Sombolok / GM', reason: 'Attending elder sister graduation', notes: 'DALCY IPARUN EL_100426.pdf' },
+          { id: 'LV-014', employeeId: '024', firstName: 'Daley', lastName: 'Iparun', employeeName: 'Daley Iparun (ID 624)', position: 'Data Entry', department: 'Admin', workLocation: 'Kilobase', leaveMode: 'Emergency', leaveStartDate: '2026-03-04', dueDate: '2026-03-07', totalDays: 4, approvedDays: 4, status: 'Completed', approvedBy: 'Sombolok', reason: 'Attending father graduation', notes: 'Dalcy Iparun Emergency Leave 2026.pdf' },
+          { id: 'LV-015', employeeId: '220421-015', firstName: 'Daniel', lastName: 'Kamane', employeeName: 'Daniel Kamane', position: '2IC', department: 'Operations', workLocation: 'Kilo #5', supervisor: 'Donley Kopa', leaveMode: 'Annual', leaveStartDate: '2026-05-04', dueDate: '2026-05-17', totalDays: 14, approvedDays: 14, status: 'Approved', approvedBy: 'P. Kulin / S. Sombolok', reason: 'Annual Leave per SOP', notes: 'Daniel Kamane.pdf' },
+          { id: 'LV-016', employeeId: '027', firstName: 'Darissila', lastName: 'Tpara', employeeName: 'Darissila Tpara', position: 'OIC', department: 'Operations', workLocation: 'Kilo Base', leaveMode: 'Emergency', leaveStartDate: '2025-04-21', dueDate: '2025-04-25', totalDays: 5, approvedDays: 5, status: 'Completed', approvedBy: 'Tim Wangano', reason: 'Father passed away (PPE #10)', notes: 'Darissila Tpara (PPE10).pdf' },
+          { id: 'LV-017', employeeId: '027', firstName: 'Darusila', lastName: 'Ipara', employeeName: 'Darusila Ipara', position: 'OIC', department: 'Operations', workLocation: 'Kilobase', leaveMode: 'Sick', leaveStartDate: '2025-08-30', dueDate: '2025-09-06', totalDays: 7, approvedDays: 7, status: 'Completed', approvedBy: 'Shirley Sombook', reason: 'Gastritis / epigastric pain (PMGH MC)', notes: 'Darusila Ipara sick leave_250909.pdf' }
+        ],
+        exits: [],
+        training: [
+          { id: 'TRN-001', employeeId: '240304-068', employeeName: 'Charlie Paul', position: 'Romeo 4 - Radio Operator', department: 'Command & Control Centre', course: 'Control Room Radio Dispatch & SOP', provider: 'Ultimax Training Unit', completionDate: '2025-02-10', status: 'Completed' }
+        ],
+        roster: [],
+        uniforms: [
+          { id: 'PPE-001', employeeId: '260411-170', employeeName: 'Lumbi Akus', position: 'Static Guard', department: 'Operations', item: 'Security Uniform Set & Boots', size: 'L / 9', quantity: 1, issueDate: '2026-04-12', issuedBy: 'Logistics Officer' }
+        ],
+        payroll: [
+          { id: 'PAY-001', employeeId: '200802-021', employeeName: 'Arnold Jowah', position: '2IC', department: 'Operations', payPeriod: 'PPE #23', payableDays: 14, amountDue: 1120, amountPaid: 1120, status: 'Paid', approvedBy: 'Finance' }
+        ],
+        accommodation: [],
+        guardians: []
+      };
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const base = getSeedData();
+          for (const k of Object.keys(base)) {
+            if (!Array.isArray(parsed[k])) parsed[k] = [];
+          }
+          return parsed;
+        }
+      } catch (e) {}
+      const seed = getSeedData();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(seed)); } catch (e) {}
+      return seed;
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateNavCounts();
+    }
+
+    const $ = id => document.getElementById(id);
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function toast(msg) {
+      const t = $('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function canEditForms() {
+      return Boolean(isAdmin || currentUser);
+    }
+
+    /* =====================================================================
+       TIMESHEET HOURS CALCULATION HELPER
+       ===================================================================== */
+    function computeShiftHours(timeIn, timeOut, shiftType) {
+      if (!timeIn || !timeOut) return { regular: 0, overtime: 0, total: 0 };
+      const [h1, m1] = timeIn.split(':').map(Number);
+      const [h2, m2] = timeOut.split(':').map(Number);
+      if (isNaN(h1) || isNaN(h2)) return { regular: 0, overtime: 0, total: 0 };
+
+      let mins1 = h1 * 60 + (m1 || 0);
+      let mins2 = h2 * 60 + (m2 || 0);
+      if (mins2 <= mins1) mins2 += 24 * 60;
+
+      let total = Math.round(((mins2 - mins1) / 60) * 100) / 100;
+      if (shiftType && shiftType.includes('Admin') && total > 8) {
+        if (mins2 - mins1 === 540) total = 8;
+      }
+
+      if (shiftType === 'Rest Day / Overtime') {
+        return { regular: 0, overtime: total, total };
+      }
+
+      const regular = Math.min(8, total);
+      const overtime = Math.max(0, Math.round((total - 8) * 100) / 100);
+      return { regular, overtime, total };
+    }
+
+    /* =====================================================================
+       REGISTERED USER LOGIN, SIGN UP & SESSION MANAGEMENT
+       ===================================================================== */
+    function loadRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveRegisteredUsers(users) {
+      try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users)); } catch (e) {}
+    }
+
+    function openUserAuthPage(mode = 'login') {
+      go('auth');
+      switchAuthPortalTab(mode);
+      setTimeout(() => {
+        const target = mode === 'signup' ? $('uRegFullName') : $('uLoginId');
+        if (target) target.focus();
+      }, 40);
+    }
+
+    function switchAuthPortalTab(mode) {
+      const isLogin = mode === 'login';
+      $('authPageTabLogin').classList.toggle('active', isLogin);
+      $('authPageTabSignup').classList.toggle('active', !isLogin);
+      $('userLoginForm').classList.toggle('hidden', !isLogin);
+      $('userSignupForm').classList.toggle('hidden', isLogin);
+      $('authPortalAlert').classList.add('hidden');
+    }
+
+    function showAuthPortalAlert(msg, isError = true) {
+      const box = $('authPortalAlert');
+      box.className = 'auth-alert ' + (isError ? 'err' : 'ok');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function submitUserLogin(e) {
+      e.preventDefault();
+      const identifier = $('uLoginId').value.trim().toLowerCase();
+      const pwd = $('uLoginPwd').value;
+      const users = loadRegisteredUsers();
+
+      const found = users.find(u =>
+        (u.username.toLowerCase() === identifier || u.email.toLowerCase() === identifier) &&
+        u.password === pwd
+      );
+
+      if (!found) {
+        showAuthPortalAlert('Invalid username/email or password. Please check your credentials or create a new account.');
+        return;
+      }
+
+      currentUser = {
+        id: found.id,
+        fullName: found.fullName,
+        username: found.username,
+        email: found.email,
+        employeeId: found.employeeId || '',
+        department: found.department,
+        title: found.title || 'Staff User'
+      };
+      try { sessionStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser)); } catch (err) {}
+      $('uLoginPwd').value = '';
+      updateAuthUI();
+      go('dashboard');
+      toast(`Welcome back, ${currentUser.fullName} — Registration forms unlocked`);
+    }
+
+    function submitUserSignup(e) {
+      e.preventDefault();
+      const fullName = $('uRegFullName').value.trim();
+      const username = $('uRegUsername').value.trim();
+      const employeeId = $('uRegEmpId').value.trim();
+      const email = $('uRegEmail').value.trim();
+      const department = $('uRegDept').value;
+      const title = $('uRegTitle').value.trim();
+      const password = $('uRegPwd').value;
+      const confirmPwd = $('uRegPwdConfirm').value;
+
+      if (password !== confirmPwd) {
+        showAuthPortalAlert('Passwords do not match. Please re-enter.');
+        return;
+      }
+
+      const users = loadRegisteredUsers();
+      const exists = users.some(u =>
+        u.username.toLowerCase() === username.toLowerCase() ||
+        u.email.toLowerCase() === email.toLowerCase()
+      );
+
+      if (exists) {
+        showAuthPortalAlert('An account with this username or email already exists. Please use User Login.');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + Date.now().toString().slice(-6),
+        fullName,
+        username,
+        employeeId,
+        email,
+        department,
+        title,
+        password,
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+
+      users.push(newUser);
+      saveRegisteredUsers(users);
+
+      currentUser = {
+        id: newUser.id,
+        fullName: newUser.fullName,
+        username: newUser.username,
+        email: newUser.email,
+        employeeId: newUser.employeeId,
+        department: newUser.department,
+        title: newUser.title
+      };
+      try { sessionStorage.setItem(USER_SESSION_KEY, JSON.stringify(currentUser)); } catch (err) {}
+      e.target.reset();
+      updateAuthUI();
+      go('dashboard');
+      toast(`Account created! Welcome ${currentUser.fullName} — All registration forms unlocked`);
+    }
+
+    function logoutRegisteredUser() {
+      currentUser = null;
+      try { sessionStorage.removeItem(USER_SESSION_KEY); } catch (e) {}
+      updateAuthUI();
+      toast('Signed out of user account');
+    }
+
+    function restoreUserSession() {
+      try {
+        const raw = sessionStorage.getItem(USER_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username) currentUser = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function renderRegisteredUsersTable() {
+      const container = $('registeredUsersTable');
+      const countEl = $('registeredUsersCount');
+      if (!container) return;
+      const users = loadRegisteredUsers();
+      if (countEl) countEl.textContent = `${users.length} ${users.length === 1 ? 'User' : 'Users'}`;
+
+      if (!users.length) {
+        container.innerHTML = '<div class="empty">No registered portal users yet. Click <strong>Sign Up</strong> in the top bar to register the first user account.</div>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Work Email</th>
+                <th>Staff ID</th>
+                <th>Department</th>
+                <th>Role / Title</th>
+                <th>Registered</th>
+                ${isAdmin ? '<th>Actions</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${users.map(u => `
+                <tr>
+                  <td><code>${esc(u.id)}</code></td>
+                  <td><strong>${esc(u.fullName)}</strong></td>
+                  <td>${esc(u.username)}</td>
+                  <td>${esc(u.email)}</td>
+                  <td>${esc(u.employeeId || '—')}</td>
+                  <td>${esc(u.department)}</td>
+                  <td>${esc(u.title || 'Registered User')}</td>
+                  <td>${esc(u.createdAt || '—')}</td>
+                  ${isAdmin ? `<td><button type="button" class="link del" onclick="removeRegisteredUser('${esc(u.id)}')">Remove</button></td>` : ''}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function removeRegisteredUser(userId) {
+      if (!isAdmin) return;
+      if (!confirm('Remove this registered user account?')) return;
+      const users = loadRegisteredUsers().filter(u => u.id !== userId);
+      saveRegisteredUsers(users);
+      if (currentUser && currentUser.id === userId) {
+        currentUser = null;
+        try { sessionStorage.removeItem(USER_SESSION_KEY); } catch (e) {}
+      }
+      updateAuthUI();
+      toast('Registered user removed');
+    }
+
+    function empFullName(e) {
+      return e.fullName || [e.firstName, e.lastName].filter(Boolean).join(' ') || 'Unnamed';
+    }
+
+    function pill(val) {
+      const v = String(val || 'Pending');
+      const cls = v.replace(/\s+/g, '-');
+      return `<span class="pill ${esc(cls)}">${esc(v)}</span>`;
+    }
+
+    function matchesDepartment(empDept, targetDept) {
+      if (!targetDept) return true;
+      const d = String(empDept || '').toLowerCase().trim();
+      const t = String(targetDept || '').toLowerCase().trim();
+      if (!d) return false;
+      return d === t || d.includes(t);
+    }
+
+    function openDepartmentRegister(deptName) {
+      activeDepartmentFilter = deptName || '';
+      const deptSelect = $('filter-dept-employees');
+      if (deptSelect) deptSelect.value = activeDepartmentFilter;
+      go('employees');
+      if (deptName) {
+        toast(`Filtered Employee Register: ${deptName}`);
+      }
+    }
+
+    function onDepartmentDropdownChange() {
+      const deptSelect = $('filter-dept-employees');
+      activeDepartmentFilter = deptSelect ? deptSelect.value : '';
+      renderTable('employees');
+    }
+
+    function clearDepartmentFilter() {
+      activeDepartmentFilter = '';
+      const deptSelect = $('filter-dept-employees');
+      if (deptSelect) deptSelect.value = '';
+      renderTable('employees');
+      toast('Department filter cleared');
+    }
+
+    function updateNavCounts() {
+      for (const k of Object.keys(SCHEMA)) {
+        const el = $('nav-cnt-' + k);
+        if (el) el.textContent = (state[k] || []).length;
+      }
+    }
+
+    // Navigation
+    function go(page) {
+      currentPage = page;
+      document.querySelectorAll('[id^="page-"]').forEach(sec => sec.classList.toggle('hidden', sec.id !== 'page-' + page));
+      document.querySelectorAll('[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+      $('crumb').textContent = TITLES[page] || page;
+      $('topTitle').textContent = TITLES[page] || page;
+
+      if (page === 'dashboard') renderDashboard();
+      else if (page === 'profile') renderEmployeeProfile();
+      else if (SCHEMA[page]) renderTable(page);
+      else if (page === 'reports') renderReports();
+      else if (page === 'data') renderRegisteredUsersTable();
+    }
+
+    document.querySelectorAll('[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => go(btn.dataset.page));
+    });
+
+    // Admin Authentication
+    function handleAuthClick() {
+      if (isAdmin) {
+        isAdmin = false;
+        updateAuthUI();
+        toast('Logged out of Administrator Mode');
+      } else {
+        $('adminPwd').value = '';
+        $('loginModal').classList.add('open');
+        setTimeout(() => $('adminPwd').focus(), 50);
+      }
+    }
+    function closeLoginModal() { $('loginModal').classList.remove('open'); }
+    function submitLogin(e) {
+      e.preventDefault();
+      if ($('adminPwd').value === ADMIN_PASS) {
+        isAdmin = true;
+        closeLoginModal();
+        updateAuthUI();
+        toast('Administrator Mode Unlocked');
+      } else {
+        alert('Invalid administrator password.');
+      }
+    }
+    function updateAuthUI() {
+      const unlocked = canEditForms();
+
+      if (isAdmin && currentUser) {
+        $('roleBadge').innerHTML = `<span class="status-dot admin"></span>Administrator + User: ${esc(currentUser.fullName)} (${esc(currentUser.department)})`;
+      } else if (isAdmin) {
+        $('roleBadge').innerHTML = '<span class="status-dot admin"></span>Administrator Mode (Full Access)';
+      } else if (currentUser) {
+        $('roleBadge').innerHTML = `<span class="status-dot user"></span>Registered User: ${esc(currentUser.fullName)} (${esc(currentUser.department)} — Forms Unlocked)`;
+      } else {
+        $('roleBadge').innerHTML = '<span class="status-dot"></span>Guest Mode (Read-Only — Sign In to Access Forms)';
+      }
+
+      $('authToggleBtn').textContent = isAdmin ? 'Logout Admin' : 'Admin Login';
+      $('authToggleBtn').className = isAdmin ? 'btn sm danger' : 'btn sm primary';
+
+      $('userLoginNavBtn').classList.toggle('hidden', Boolean(currentUser));
+      $('userSignupNavBtn').classList.toggle('hidden', Boolean(currentUser));
+      $('userSignoutBtn').classList.toggle('hidden', !Boolean(currentUser));
+
+      const guestBanner = $('guestAccessBanner');
+      if (guestBanner) guestBanner.classList.toggle('hidden', unlocked);
+
+      document.querySelectorAll('.editor-only').forEach(el => el.classList.toggle('hidden', !unlocked));
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      refreshCurrentView();
+    }
+
+    function refreshCurrentView() {
+      updateNavCounts();
+      if (currentPage === 'dashboard') renderDashboard();
+      else if (currentPage === 'profile') renderEmployeeProfile();
+      else if (SCHEMA[currentPage]) renderTable(currentPage);
+      else if (currentPage === 'reports') renderReports();
+      else if (currentPage === 'data') renderRegisteredUsersTable();
+    }
+
+    // Dedicated Employee Profile View
+    function openEmployeeProfile(empId, tab = 'timesheets') {
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) {
+        toast('Employee record not found in Employee Register');
+        return;
+      }
+      activeProfileId = empId;
+      activeProfileTab = tab;
+      document.querySelectorAll('[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === 'employees'));
+      document.querySelectorAll('[id^="page-"]').forEach(sec => sec.classList.toggle('hidden', sec.id !== 'page-profile'));
+      currentPage = 'profile';
+      $('crumb').textContent = `Employee Register / ${emp.id}`;
+      $('topTitle').textContent = `${empFullName(emp)} (${emp.id})`;
+      renderEmployeeProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleProfileDirectPhotoUpload(e, empId) {
+      if (!canEditForms()) { alert('Please log in or sign up first to update records.'); openUserAuthPage('login'); return; }
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+
+          const idx = state.employees.findIndex(x => x.id === empId);
+          if (idx !== -1) {
+            state.employees[idx].photo = compressed;
+            saveState();
+            renderEmployeeProfile();
+            toast('Employee profile picture updated');
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProfilePhoto(empId) {
+      if (!canEditForms()) return;
+      if (!confirm('Remove this employee\'s profile picture?')) return;
+      const idx = state.employees.findIndex(x => x.id === empId);
+      if (idx !== -1) {
+        state.employees[idx].photo = '';
+        saveState();
+        renderEmployeeProfile();
+        toast('Profile picture removed');
+      }
+    }
+
+    function switchProfileTab(tab) {
+      activeProfileTab = tab;
+      renderEmployeeProfile();
+    }
+
+    // FIXED: Takes empId string instead of inline JSON object to prevent HTML attribute quote breaking!
+    function openNewLinkedRecord(kind, empId) {
+      if (!canEditForms()) {
+        alert('Please log in or sign up first to access registration forms.');
+        openUserAuthPage('login');
+        return;
+      }
+      const emp = state.employees.find(e => e.id === empId);
+      if (!emp) {
+        toast('Linked employee record not found');
+        return;
+      }
+      modalContext = { kind, id: null };
+      const today = new Date().toISOString().slice(0, 10);
+      const defaults = {
+        employeeId: emp.id,
+        employeeName: empFullName(emp),
+        firstName: emp.firstName || '',
+        lastName: emp.lastName || '',
+        position: emp.title || '',
+        department: emp.department || '',
+        workLocation: emp.workLocation || '',
+        location: emp.workLocation || '',
+        supervisor: emp.supervisor || '',
+        status: kind === 'accommodation' ? 'Issued' : kind === 'timesheets' ? 'Submitted' : 'Pending',
+        date: today,
+        shiftDate: today
+      };
+      renderFormModal(kind, defaults);
+    }
+
+    /* =====================================================================
+       IN-PROFILE TIMESHEET ENTRY FORM HANDLERS (LINKED TO MAIN TALLY SHEET)
+       ===================================================================== */
+    function recalculateProfileTimesheetForm() {
+      const shiftTypeEl = $('profTsShiftType');
+      const timeInEl = $('profTsTimeIn');
+      const timeOutEl = $('profTsTimeOut');
+      const regEl = $('profTsRegHours');
+      const otEl = $('profTsOtHours');
+      const totalEl = $('profTsTotalHours');
+      if (!timeInEl || !timeOutEl || !regEl || !otEl || !totalEl) return;
+
+      const calc = computeShiftHours(timeInEl.value, timeOutEl.value, shiftTypeEl ? shiftTypeEl.value : '');
+      regEl.value = calc.regular;
+      otEl.value = calc.overtime;
+      totalEl.value = calc.total;
+
+      const dispReg = $('profTsDispReg');
+      const dispOt = $('profTsDispOt');
+      const dispTot = $('profTsDispTot');
+      if (dispReg) dispReg.textContent = calc.regular.toFixed(1) + ' hrs';
+      if (dispOt) dispOt.textContent = calc.overtime.toFixed(1) + ' hrs';
+      if (dispTot) dispTot.textContent = calc.total.toFixed(1) + ' hrs';
+    }
+
+    function updateManualProfileTimesheetTotals() {
+      const regEl = $('profTsRegHours');
+      const otEl = $('profTsOtHours');
+      const totalEl = $('profTsTotalHours');
+      if (!regEl || !otEl || !totalEl) return;
+
+      const r = parseFloat(regEl.value) || 0;
+      const o = parseFloat(otEl.value) || 0;
+      const tot = Math.round((r + o) * 100) / 100;
+      totalEl.value = tot;
+
+      const dispReg = $('profTsDispReg');
+      const dispOt = $('profTsDispOt');
+      const dispTot = $('profTsDispTot');
+      if (dispReg) dispReg.textContent = r.toFixed(1) + ' hrs';
+      if (dispOt) dispOt.textContent = o.toFixed(1) + ' hrs';
+      if (dispTot) dispTot.textContent = tot.toFixed(1) + ' hrs';
+    }
+
+    function handleProfileShiftPresetChange() {
+      const shiftTypeEl = $('profTsShiftType');
+      const timeInEl = $('profTsTimeIn');
+      const timeOutEl = $('profTsTimeOut');
+      if (!shiftTypeEl || !timeInEl || !timeOutEl) return;
+
+      const val = shiftTypeEl.value;
+      if (val === 'Day Shift (12h)') {
+        timeInEl.value = '06:00';
+        timeOutEl.value = '18:00';
+      } else if (val === 'Night Shift (12h)') {
+        timeInEl.value = '18:00';
+        timeOutEl.value = '06:00';
+      } else if (val === 'Standard Admin (8h)') {
+        timeInEl.value = '08:00';
+        timeOutEl.value = '17:00';
+      }
+      recalculateProfileTimesheetForm();
+    }
+
+    function submitProfileTimesheetEntry(e, empId) {
+      e.preventDefault();
+      if (!canEditForms()) {
+        alert('Please log in or sign up first to submit timesheet entries.');
+        openUserAuthPage('login');
+        return;
+      }
+
+      const emp = state.employees.find(x => x.id === empId);
+      if (!emp) return;
+
+      const shiftDate = $('profTsDate').value;
+      const payPeriod = $('profTsPpe').value.trim();
+      const shiftType = $('profTsShiftType').value;
+      const workLocation = $('profTsLocation').value.trim() || emp.workLocation || '';
+      const timeIn = $('profTsTimeIn').value;
+      const timeOut = $('profTsTimeOut').value;
+      const regularHours = parseFloat($('profTsRegHours').value) || 0;
+      const overtimeHours = parseFloat($('profTsOtHours').value) || 0;
+      const totalHours = parseFloat($('profTsTotalHours').value) || Math.round((regularHours + overtimeHours) * 100) / 100;
+      const status = $('profTsStatus').value;
+      const verifiedBy = $('profTsVerifiedBy').value.trim();
+      const notes = $('profTsNotes').value.trim();
+      const syncAttendance = $('profTsSyncAttendance')?.checked;
+
+      const newEntry = {
+        id: 'TS-' + Date.now().toString().slice(-6),
+        employeeId: emp.id,
+        employeeName: empFullName(emp),
+        position: emp.title || '',
+        department: emp.department || '',
+        workLocation,
+        shiftDate,
+        payPeriod,
+        shiftType,
+        timeIn,
+        timeOut,
+        regularHours,
+        overtimeHours,
+        totalHours,
+        status,
+        verifiedBy,
+        notes
+      };
+
+      state.timesheets.unshift(newEntry);
+
+      if (syncAttendance && totalHours > 0) {
+        emp.daysPresent = (Number(emp.daysPresent) || 0) + 1;
+      }
+
+      saveState();
+      renderEmployeeProfile();
+      toast(`Logged ${totalHours} hrs for ${empFullName(emp)} → Synced to Main Hour Entry Tally Sheet`);
+    }
+
+    function renderEmployeeProfile() {
+      const emp = state.employees.find(e => e.id === activeProfileId);
+      if (!emp) {
+        go('employees');
+        return;
+      }
+
+      const unlocked = canEditForms();
+      const fullName = empFullName(emp);
+      const initials = ((emp.firstName || '?')[0] + (emp.lastName || '?')[0]).toUpperCase();
+      const safeEmpId = esc(emp.id);
+
+      const empTimesheets = (state.timesheets || []).filter(r => r.employeeId === emp.id);
+      const empLeaves = (state.leave || []).filter(r => r.employeeId === emp.id);
+      const empTraining = (state.training || []).filter(r => r.employeeId === emp.id);
+      const empRoster = (state.roster || []).filter(r => r.employeeId === emp.id);
+      const empUniforms = (state.uniforms || []).filter(r => r.employeeId === emp.id);
+      const empPayroll = (state.payroll || []).filter(r => r.employeeId === emp.id);
+      const empAccom = (state.accommodation || []).filter(r => r.employeeId === emp.id);
+      const empGuardians = (state.guardians || []).filter(r => r.employeeId === emp.id);
+      const empExits = (state.exits || []).filter(r => r.employeeId === emp.id);
+
+      const daysPresent = Number(emp.daysPresent) || 0;
+      const daysAbsent = Number(emp.daysAbsent) || 0;
+      const totalAttendance = daysPresent + daysAbsent;
+      const attendanceRate = totalAttendance > 0 ? Math.round((daysPresent / totalAttendance) * 100) : 100;
+      const approvedLeaveDays = empLeaves
+        .filter(l => l.status === 'Approved' || l.status === 'Completed')
+        .reduce((sum, l) => sum + (Number(l.totalDays) || 0), 0);
+
+      const totalLoggedHours = empTimesheets.reduce((sum, t) => sum + (Number(t.totalHours) || 0), 0);
+      const totalOvertimeHours = empTimesheets.reduce((sum, t) => sum + (Number(t.overtimeHours) || 0), 0);
+
+      $('profileHeaderActions').innerHTML = `
+        <button type="button" class="btn" onclick="go('timesheets')">⏱ Open Main Tally Sheet →</button>
+        <button type="button" class="btn" onclick="window.print()">🖨 Print Profile</button>
+        ${unlocked ? `<button type="button" class="btn primary" onclick="openEditModal('employees', '${safeEmpId}')">✎ Edit Biodata</button>` : ''}
+      `;
+
+      const photoSectionHtml = `
+        <div class="profile-photo-card">
+          <div class="profile-photo-caption">Profile Picture</div>
+          <div class="profile-photo-frame">
+            ${emp.photo
+              ? `<img src="${emp.photo}" alt="${esc(fullName)}">`
+              : `<div class="initials-fallback">${esc(initials)}</div>`}
+          </div>
+          ${unlocked ? `
+            <div class="profile-photo-actions">
+              <label class="btn sm primary" style="margin:0;cursor:pointer">
+                ${emp.photo ? '📷 Change' : '📷 Upload Photo'}
+                <input type="file" class="hidden" accept="image/*" onchange="handleProfileDirectPhotoUpload(event, '${safeEmpId}')">
+              </label>
+              ${emp.photo ? `<button type="button" class="btn sm danger" title="Remove Photo" onclick="removeProfilePhoto('${safeEmpId}')">✕</button>` : ''}
+            </div>
+          ` : `<span class="small muted">${emp.photo ? 'ID Photo on File' : 'No Photo Uploaded'}</span>`}
+        </div>
+      `;
+
+      const tabs = [
+        ['timesheets', `Timesheet & Hours (${empTimesheets.length})`],
+        ['overview', 'Personal & Job Biodata'],
+        ['leave', `Leave History (${empLeaves.length})`],
+        ['operations', `Uniforms, Keys & Training (${empUniforms.length + empAccom.length + empTraining.length + empRoster.length})`],
+        ['payroll', `Payroll & Exits (${empPayroll.length + empExits.length})`],
+        ['guardians', `Emergency Contacts (${empGuardians.length})`]
+      ];
+
+      let tabContent = '';
+
+      if (activeProfileTab === 'timesheets') {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const defaultVerifier = currentUser ? currentUser.fullName : (emp.supervisor || '');
+
+        tabContent = `
+          <div class="timesheet-form-card">
+            <div class="panelhead" style="background:#0E1422;border-bottom-color:#1E3A8A">
+              <div>
+                <h3>⏱ Employee Timesheet Entry Form — Linked to Main Hour Entry Tally Sheet</h3>
+                <div class="small muted" style="margin-top:2px">
+                  Logged entries automatically post to <strong>${esc(fullName)} (${safeEmpId})</strong> and sync with the Main Hour Entry Tally Sheet.
+                </div>
+              </div>
+              <button type="button" class="btn sm" onclick="go('timesheets')">View Full Tally Sheet (${(state.timesheets || []).length}) ↗</button>
+            </div>
+
+            <div class="panelbody">
+              ${unlocked ? `
+                <form id="profileTimesheetForm" onsubmit="submitProfileTimesheetEntry(event, '${safeEmpId}')">
+                  <div class="formgrid-4">
+                    <div class="field">
+                      <label>Employee ID (Linked)</label>
+                      <input type="text" value="${safeEmpId}" readonly>
+                    </div>
+                    <div class="field">
+                      <label>Employee Name</label>
+                      <input type="text" value="${esc(fullName)}" readonly>
+                    </div>
+                    <div class="field">
+                      <label>Shift Date *</label>
+                      <input type="date" id="profTsDate" value="${todayStr}" required>
+                    </div>
+                    <div class="field">
+                      <label>Pay Period (PPE #)</label>
+                      <input type="text" id="profTsPpe" value="PPE #25" placeholder="e.g. PPE #25">
+                    </div>
+
+                    <div class="field">
+                      <label>Shift Pattern / Type *</label>
+                      <select id="profTsShiftType" onchange="handleProfileShiftPresetChange()" required>
+                        <option value="Day Shift (12h)">Day Shift (12h)</option>
+                        <option value="Night Shift (12h)">Night Shift (12h)</option>
+                        <option value="Standard Admin (8h)">Standard Admin (8h)</option>
+                        <option value="Escort / Special Duty">Escort / Special Duty</option>
+                        <option value="Rest Day / Overtime">Rest Day / Overtime</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>Post / Work Location *</label>
+                      <input type="text" id="profTsLocation" value="${esc(emp.workLocation || '')}" required placeholder="e.g. Kilo-Base / Juliet 3">
+                    </div>
+                    <div class="field">
+                      <label>Time In *</label>
+                      <input type="time" id="profTsTimeIn" value="06:00" onchange="recalculateProfileTimesheetForm()" required>
+                    </div>
+                    <div class="field">
+                      <label>Time Out *</label>
+                      <input type="time" id="profTsTimeOut" value="18:00" onchange="recalculateProfileTimesheetForm()" required>
+                    </div>
+
+                    <div class="field">
+                      <label>Regular Hours *</label>
+                      <input type="number" step="0.25" min="0" max="24" id="profTsRegHours" value="8" oninput="updateManualProfileTimesheetTotals()" required>
+                    </div>
+                    <div class="field">
+                      <label>Overtime Hours</label>
+                      <input type="number" step="0.25" min="0" max="24" id="profTsOtHours" value="4" oninput="updateManualProfileTimesheetTotals()">
+                    </div>
+                    <div class="field">
+                      <label>Total Shift Hours *</label>
+                      <input type="number" step="0.25" min="0" max="24" id="profTsTotalHours" value="12" readonly>
+                    </div>
+                    <div class="field">
+                      <label>Tally Status *</label>
+                      <select id="profTsStatus" required>
+                        <option value="Submitted">Submitted</option>
+                        <option value="Verified">Verified</option>
+                        <option value="Approved">Approved</option>
+                      </select>
+                    </div>
+
+                    <div class="field">
+                      <label>Supervisor / Verified By</label>
+                      <input type="text" id="profTsVerifiedBy" value="${esc(defaultVerifier)}" placeholder="Supervisor or HR Officer">
+                    </div>
+                    <div class="field full" style="grid-column: span 3">
+                      <label>Shift Duty Remarks / Occurrence Log</label>
+                      <input type="text" id="profTsNotes" placeholder="Optional duty post notes, escort call sign, or handover remarks">
+                    </div>
+                  </div>
+
+                  <div class="timesheet-summary-strip">
+                    <div style="display:flex;gap:22px;flex-wrap:wrap">
+                      <div class="ts-metric">
+                        <small>Regular Hours</small>
+                        <strong id="profTsDispReg">8.0 hrs</strong>
+                      </div>
+                      <div class="ts-metric">
+                        <small>Overtime Hours</small>
+                        <strong id="profTsDispOt" style="color:var(--gold)">4.0 hrs</strong>
+                      </div>
+                      <div class="ts-metric">
+                        <small>Total Tally Entry</small>
+                        <strong id="profTsDispTot" style="color:#4ADE80">12.0 hrs</strong>
+                      </div>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                      <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);cursor:pointer">
+                        <input type="checkbox" id="profTsSyncAttendance" checked>
+                        Increment Days Present (+1)
+                      </label>
+                      <button type="submit" class="btn success">+ Submit to Hour Entry Tally Sheet</button>
+                    </div>
+                  </div>
+                </form>
+              ` : `
+                <div class="note warn" style="margin-bottom:0">
+                  <span><strong>Sign In Required:</strong> Log in or create a staff/HR user account to enter and submit timesheet hours for ${esc(fullName)}.</span>
+                  <div class="actions">
+                    <button type="button" class="btn sm primary" onclick="openUserAuthPage('login')">User Login</button>
+                    <button type="button" class="btn sm success" onclick="openUserAuthPage('signup')">Sign Up</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Recorded Timesheet Entries for ${esc(fullName)} (${totalLoggedHours.toFixed(1)} Total Hrs • ${totalOvertimeHours.toFixed(1)} OT Hrs)</h3>
+              <button type="button" class="link" onclick="go('timesheets')">Open Main Hour Entry Tally Sheet →</button>
+            </div>
+            ${empTimesheets.length ? `
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Entry ID</th>
+                      <th>Date</th>
+                      <th>PPE #</th>
+                      <th>Post / Location</th>
+                      <th>Shift Type</th>
+                      <th>In</th>
+                      <th>Out</th>
+                      <th>Reg Hrs</th>
+                      <th>OT Hrs</th>
+                      <th>Total Hrs</th>
+                      <th>Status</th>
+                      <th>Verified By</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${empTimesheets.map(t => `
+                      <tr>
+                        <td><code>${esc(t.id)}</code></td>
+                        <td>${esc(t.shiftDate)}</td>
+                        <td>${esc(t.payPeriod || '—')}</td>
+                        <td>${esc(t.workLocation || '—')}</td>
+                        <td>${esc(t.shiftType)}</td>
+                        <td>${esc(t.timeIn)}</td>
+                        <td>${esc(t.timeOut)}</td>
+                        <td>${esc(t.regularHours)}</td>
+                        <td>${esc(t.overtimeHours ?? 0)}</td>
+                        <td><strong>${esc(t.totalHours)}</strong></td>
+                        <td>${pill(t.status)}</td>
+                        <td>${esc(t.verifiedBy || '—')}</td>
+                        <td>
+                          <button type="button" class="link" onclick="openViewModal('timesheets', '${esc(t.id)}')">View</button>
+                          ${unlocked ? `<button type="button" class="link" onclick="openEditModal('timesheets', '${esc(t.id)}')">Edit</button>` : ''}
+                          ${isAdmin ? `<button type="button" class="link del" onclick="deleteRecord('timesheets', '${esc(t.id)}')">Delete</button>` : ''}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div class="empty">No timesheet entries logged for this employee yet. Use the form above to submit their first shift entry.</div>'}
+          </div>
+        `;
+      } else if (activeProfileTab === 'overview') {
+        tabContent = `
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Employee Profile Picture &amp; ID Badge Photo</h3>
+              ${unlocked ? `
+                <div class="actions">
+                  <label class="btn sm primary" style="margin:0;cursor:pointer">
+                    ${emp.photo ? '📷 Replace Picture' : '📷 Upload Profile Picture'}
+                    <input type="file" class="hidden" accept="image/*" onchange="handleProfileDirectPhotoUpload(event, '${safeEmpId}')">
+                  </label>
+                  ${emp.photo ? `<button type="button" class="btn sm danger" onclick="removeProfilePhoto('${safeEmpId}')">Remove Picture</button>` : ''}
+                </div>
+              ` : ''}
+            </div>
+            <div class="panelbody" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+              <div class="profile-photo-frame" style="width:156px;height:156px">
+                ${emp.photo
+                  ? `<img src="${emp.photo}" alt="${esc(fullName)}">`
+                  : `<div class="initials-fallback" style="font-size:44px">${esc(initials)}</div>`}
+              </div>
+              <div style="flex:1;min-width:240px">
+                <div style="font-size:15px;font-weight:700;color:#FFFFFF;margin-bottom:4px">${esc(fullName)} — Official Personnel Photo</div>
+                <p class="small muted" style="margin:0 0 12px">
+                  Used on Employee ID cards, the Employee Register table, and printable personnel dossiers.
+                </p>
+                <div class="detail-grid">
+                  <div class="detail-item"><small>Employee ID</small><div><code>${safeEmpId}</code></div></div>
+                  <div class="detail-item"><small>Photo Status</small><div>${emp.photo ? '<span class="pill Active">Photo Uploaded</span>' : '<span class="pill Pending">Awaiting Photo</span>'}</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panelhead"><h3>Employment &amp; Assignment Details</h3></div>
+              <div class="panelbody">
+                <div class="detail-grid">
+                  <div class="detail-item"><small>Employee ID</small><div><code>${safeEmpId}</code></div></div>
+                  <div class="detail-item"><small>Employment Status</small><div>${pill(emp.status)}</div></div>
+                  <div class="detail-item"><small>Position / Job Title</small><div>${esc(emp.title || '—')}</div></div>
+                  <div class="detail-item"><small>Department</small><div>${esc(emp.department || '—')}</div></div>
+                  <div class="detail-item"><small>Work Location / Post</small><div>${esc(emp.workLocation || '—')}</div></div>
+                  <div class="detail-item"><small>Radio Call Sign</small><div>${esc(emp.callSign || '—')}</div></div>
+                  <div class="detail-item"><small>Supervisor</small><div>${esc(emp.supervisor || '—')}</div></div>
+                  <div class="detail-item"><small>Years of Service</small><div>${esc(emp.numberOfYears ?? '—')}</div></div>
+                  <div class="detail-item"><small>Start Date</small><div>${esc(emp.startDate || '—')}</div></div>
+                  <div class="detail-item"><small>Exit Date</small><div>${esc(emp.exitDate || '—')}</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelhead"><h3>Personal Biodata &amp; Origin</h3></div>
+              <div class="panelbody">
+                <div class="detail-grid">
+                  <div class="detail-item"><small>First Name</small><div>${esc(emp.firstName || '—')}</div></div>
+                  <div class="detail-item"><small>Last Name</small><div>${esc(emp.lastName || '—')}</div></div>
+                  <div class="detail-item"><small>Gender</small><div>${esc(emp.gender || '—')}</div></div>
+                  <div class="detail-item"><small>Date of Birth</small><div>${esc(emp.birthDate || '—')}</div></div>
+                  <div class="detail-item"><small>Marital Status</small><div>${esc(emp.maritalStatus || '—')}</div></div>
+                  <div class="detail-item"><small>Mobile Phone</small><div>${esc(emp.phone || '—')}</div></div>
+                  <div class="detail-item"><small>Email Address</small><div>${esc(emp.email || '—')}</div></div>
+                  <div class="detail-item"><small>Home Province</small><div>${esc(emp.homeProvince || '—')}</div></div>
+                  <div class="detail-item"><small>Home District</small><div>${esc(emp.homeDistrict || '—')}</div></div>
+                  <div class="detail-item"><small>Home LLG / Ward</small><div>${esc(emp.homeLlg || '—')}</div></div>
+                  <div class="detail-item full"><small>Current Residence</small><div>${esc(emp.currentResidence || '—')}</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelhead"><h3>Banking &amp; Compensation</h3></div>
+              <div class="panelbody">
+                <div class="detail-grid">
+                  <div class="detail-item"><small>Current Pay Rate (PGK)</small><div>${emp.currentRate ? 'K ' + esc(emp.currentRate) : '—'}</div></div>
+                  <div class="detail-item"><small>Bank Name &amp; Branch</small><div>${esc(emp.bankName || '—')}</div></div>
+                  <div class="detail-item"><small>Account Name</small><div>${esc(emp.accountName || '—')}</div></div>
+                  <div class="detail-item"><small>Account Number</small><div>${esc(emp.accountNumber || '—')}</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panelhead"><h3>Qualifications &amp; HR Notes</h3></div>
+              <div class="panelbody">
+                <div class="detail-grid">
+                  <div class="detail-item"><small>Highest Institution</small><div>${esc(emp.highestInstitution || '—')}</div></div>
+                  <div class="detail-item"><small>Certificate Attained</small><div>${esc(emp.certificateAttained || '—')}</div></div>
+                  <div class="detail-item full"><small>HR Notes &amp; Remarks</small><div>${esc(emp.notes || 'No remarks recorded.')}</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeProfileTab === 'leave') {
+        tabContent = `
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Leave History for ${esc(fullName)}</h3>
+              ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('leave', '${safeEmpId}')">+ Record Leave</button>` : ''}
+            </div>
+            ${empLeaves.length ? `
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr><th>Leave ID</th><th>Type</th><th>Start Date</th><th>End Date</th><th>Days</th><th>Approved By</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody>
+                    ${empLeaves.map(l => `
+                      <tr>
+                        <td><code>${esc(l.id)}</code></td>
+                        <td>${esc(l.leaveMode)}</td>
+                        <td>${esc(l.leaveStartDate)}</td>
+                        <td>${esc(l.dueDate)}</td>
+                        <td>${esc(l.totalDays)}</td>
+                        <td>${esc(l.approvedBy || '—')}</td>
+                        <td>${esc(l.reason || '—')}</td>
+                        <td>${pill(l.status)}</td>
+                        <td>
+                          <button type="button" class="link" onclick="openViewModal('leave', '${esc(l.id)}')">View</button>
+                          ${unlocked ? `<button type="button" class="link" onclick="openEditModal('leave', '${esc(l.id)}')">Edit</button>` : ''}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div class="empty">No leave applications recorded for this employee.</div>'}
+          </div>
+        `;
+      } else if (activeProfileTab === 'operations') {
+        tabContent = `
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Issued Uniforms &amp; PPE</h3>
+              ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('uniforms', '${safeEmpId}')">+ Issue Uniform / PPE</button>` : ''}
+            </div>
+            ${empUniforms.length ? `
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>Issue ID</th><th>Item</th><th>Size</th><th>Qty</th><th>Issued Date</th><th>Returned Date</th><th>Issued By</th></tr></thead>
+                  <tbody>
+                    ${empUniforms.map(u => `
+                      <tr>
+                        <td><code>${esc(u.id)}</code></td>
+                        <td>${esc(u.item)}</td>
+                        <td>${esc(u.size || '—')}</td>
+                        <td>${esc(u.quantity)}</td>
+                        <td>${esc(u.issueDate)}</td>
+                        <td>${esc(u.returnDate || 'Active Issue')}</td>
+                        <td>${esc(u.issuedBy || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div class="empty">No uniforms or PPE logged for this employee.</div>'}
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panelhead">
+                <h3>Training &amp; Certifications</h3>
+                ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('training', '${safeEmpId}')">+ Add Training</button>` : ''}
+              </div>
+              ${empTraining.length ? `
+                <div class="tablewrap">
+                  <table>
+                    <thead><tr><th>ID</th><th>Course</th><th>Provider</th><th>Completed</th><th>Status</th></tr></thead>
+                    <tbody>
+                      ${empTraining.map(t => `
+                        <tr>
+                          <td><code>${esc(t.id)}</code></td>
+                          <td>${esc(t.course)}</td>
+                          <td>${esc(t.provider || '—')}</td>
+                          <td>${esc(t.completionDate || '—')}</td>
+                          <td>${pill(t.status)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : '<div class="empty">No completed training records.</div>'}
+            </div>
+
+            <div class="panel">
+              <div class="panelhead">
+                <h3>Accommodation Keys</h3>
+                ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('accommodation', '${safeEmpId}')">+ Assign Key</button>` : ''}
+              </div>
+              ${empAccom.length ? `
+                <div class="tablewrap">
+                  <table>
+                    <thead><tr><th>ID</th><th>Location</th><th>Key #</th><th>Issued</th><th>Status</th></tr></thead>
+                    <tbody>
+                      ${empAccom.map(a => `
+                        <tr>
+                          <td><code>${esc(a.id)}</code></td>
+                          <td>${esc(a.location)}</td>
+                          <td>${esc(a.keyNumber)}</td>
+                          <td>${esc(a.issuedDate || '—')}</td>
+                          <td>${pill(a.status)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : '<div class="empty">No accommodation keys issued.</div>'}
+            </div>
+          </div>
+        `;
+      } else if (activeProfileTab === 'payroll') {
+        tabContent = `
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Salary &amp; Pay Query History</h3>
+              ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('payroll', '${safeEmpId}')">+ Add Pay Record</button>` : ''}
+            </div>
+            ${empPayroll.length ? `
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>ID</th><th>PPE #</th><th>Payable Days</th><th>Due (PGK)</th><th>Paid (PGK)</th><th>Status</th><th>Notes</th></tr></thead>
+                  <tbody>
+                    ${empPayroll.map(p => `
+                      <tr>
+                        <td><code>${esc(p.id)}</code></td>
+                        <td>${esc(p.payPeriod)}</td>
+                        <td>${esc(p.payableDays ?? '—')}</td>
+                        <td>${esc(p.amountDue ?? '—')}</td>
+                        <td>${esc(p.amountPaid ?? '—')}</td>
+                        <td>${pill(p.status)}</td>
+                        <td>${esc(p.notes || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div class="empty">No payroll or pay query records for this employee.</div>'}
+          </div>
+
+          ${empExits.length ? `
+            <div class="panel">
+              <div class="panelhead"><h3>Exit / Separation Record</h3></div>
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>Exit ID</th><th>Exit Date</th><th>Mode</th><th>Payment Status</th><th>PPE Returned</th><th>Reason</th></tr></thead>
+                  <tbody>
+                    ${empExits.map(x => `
+                      <tr>
+                        <td><code>${esc(x.id)}</code></td>
+                        <td>${esc(x.exitDate)}</td>
+                        <td>${esc(x.exitMode)}</td>
+                        <td>${pill(x.exitPayment)}</td>
+                        <td>${esc(x.ppeReturned || '—')}</td>
+                        <td>${esc(x.reason || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      } else if (activeProfileTab === 'guardians') {
+        tabContent = `
+          <div class="panel">
+            <div class="panelhead">
+              <h3>Guardian &amp; Emergency Contacts</h3>
+              ${unlocked ? `<button type="button" class="btn sm primary" onclick="openNewLinkedRecord('guardians', '${safeEmpId}')">+ Add Guardian Contact</button>` : ''}
+            </div>
+            ${empGuardians.length ? `
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>ID</th><th>Guardian Name</th><th>Relationship</th><th>Primary Phone</th><th>Alternate Phone</th><th>Address</th></tr></thead>
+                  <tbody>
+                    ${empGuardians.map(g => `
+                      <tr>
+                        <td><code>${esc(g.id)}</code></td>
+                        <td><strong>${esc(g.guardianName)}</strong></td>
+                        <td>${esc(g.relationship || '—')}</td>
+                        <td>${esc(g.phone)}</td>
+                        <td>${esc(g.alternatePhone || '—')}</td>
+                        <td>${esc(g.address || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div class="empty">No emergency or guardian contacts registered for this employee.</div>'}
+          </div>
+        `;
+      }
+
+      $('profileContainer').innerHTML = `
+        <div class="profile-hero">
+          <div class="profile-identity">
+            ${photoSectionHtml}
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h2 style="margin:0;font-size:22px;color:#FFFFFF">${esc(fullName)}</h2>
+                <code>${safeEmpId}</code>
+                ${pill(emp.status)}
+              </div>
+              <div style="color:#93C5FD;font-weight:600;margin-top:4px;font-size:14px">
+                ${esc(emp.title || 'Staff')} • ${esc(emp.department || 'General')}
+              </div>
+              <div class="profile-meta-tags">
+                <span class="meta-tag">📍 ${esc(emp.workLocation || 'Unassigned Location')}</span>
+                ${emp.callSign ? `<span class="meta-tag">📻 Call Sign: ${esc(emp.callSign)}</span>` : ''}
+                ${emp.phone ? `<span class="meta-tag">📱 ${esc(emp.phone)}</span>` : ''}
+                ${emp.email ? `<span class="meta-tag">✉ ${esc(emp.email)}</span>` : ''}
+                ${emp.supervisor ? `<span class="meta-tag">👤 Sup: ${esc(emp.supervisor)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-kpi-strip">
+          <div class="stat">
+            <small>Logged Hours</small>
+            <strong>${totalLoggedHours.toFixed(1)}h</strong>
+            <span>${empTimesheets.length} Shifts (${totalOvertimeHours.toFixed(1)}h OT)</span>
+          </div>
+          <div class="stat">
+            <small>Attendance Rate</small>
+            <strong>${attendanceRate}%</strong>
+            <span>${daysPresent} Present / ${daysAbsent} Absent</span>
+          </div>
+          <div class="stat">
+            <small>Approved Leave</small>
+            <strong>${approvedLeaveDays}d</strong>
+            <span>${empLeaves.length} Total Leave Forms</span>
+          </div>
+          <div class="stat">
+            <small>Pay Rate</small>
+            <strong>${emp.currentRate ? 'K' + esc(emp.currentRate) : '—'}</strong>
+            <span>${esc(emp.bankName || 'No Bank Set')}</span>
+          </div>
+          <div class="stat">
+            <small>Issued Gear</small>
+            <strong>${empUniforms.length}</strong>
+            <span>Uniform &amp; PPE Sets</span>
+          </div>
+          <div class="stat">
+            <small>Service Tenure</small>
+            <strong>${emp.numberOfYears ? esc(emp.numberOfYears) + 'y' : 'Active'}</strong>
+            <span>${esc(emp.startDate || 'Start date N/A')}</span>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          ${tabs.map(([key, label]) => `
+            <button type="button" class="profile-tab ${activeProfileTab === key ? 'active' : ''}" onclick="switchProfileTab('${key}')">
+              ${esc(label)}
+            </button>
+          `).join('')}
+        </div>
+
+        ${tabContent}
+      `;
+    }
+
+    // Dashboard Rendering
+    function renderDashboard() {
+      const totalEmp = state.employees.length;
+      const activeEmp = state.employees.filter(e => e.status === 'Active').length;
+      const totalApps = state.applications.length;
+      const totalLeave = state.leave.length;
+      const pendingLeave = state.leave.filter(l => l.status === 'Pending').length;
+      const totalTimesheetHours = (state.timesheets || []).reduce((s, t) => s + (Number(t.totalHours) || 0), 0);
+      const totalTimesheetOt = (state.timesheets || []).reduce((s, t) => s + (Number(t.overtimeHours) || 0), 0);
+
+      $('dashStats').innerHTML = [
+        ['Total Employees', totalEmp, `${activeEmp} Active Staff`],
+        ['Active Workforce', activeEmp, `${totalEmp ? Math.round((activeEmp / totalEmp) * 100) : 0}% Active Rate`],
+        ['Tally Sheet Hours', totalTimesheetHours.toFixed(1) + 'h', `${(state.timesheets || []).length} Shifts (${totalTimesheetOt.toFixed(1)}h OT)`],
+        ['Leave Records', totalLeave, `${pendingLeave} Pending Review`],
+        ['Job Applicants', totalApps, `${state.applications.filter(a => a.status === 'Shortlisted').length} Shortlisted`],
+        ['Issued PPE / Uniforms', state.uniforms.length, 'Tracked Gear Sets']
+      ].map(([lbl, val, sub]) => `
+        <div class="stat">
+          <small>${esc(lbl)}</small>
+          <strong>${esc(val)}</strong>
+          <span>${esc(sub)}</span>
+        </div>
+      `).join('');
+
+      const deptGridEl = $('dashDepartmentGrid');
+      if (deptGridEl) {
+        deptGridEl.innerHTML = DEPARTMENTS.map(d => {
+          const count = state.employees.filter(e => matchesDepartment(e.department, d.name)).length;
+          return `
+            <button type="button" class="dept-btn" onclick="openDepartmentRegister('${esc(d.name)}')" title="Open ${esc(d.name)} staff register">
+              <div class="dept-btn-left">
+                <div class="dept-icon">${d.icon}</div>
+                <div class="dept-info">
+                  <div class="dept-name">${esc(d.name)}</div>
+                  <div class="dept-sub">${esc(d.desc)}</div>
+                </div>
+              </div>
+              <span class="dept-badge">${count} ${count === 1 ? 'Staff' : 'Staff'} ↗</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const types = ['Annual', 'Sick', 'Emergency', 'Compassionate'];
+      const maxLeave = Math.max(1, ...types.map(t => state.leave.filter(l => l.leaveMode === t).length));
+      $('leaveTypeChart').innerHTML = types.map(t => {
+        const list = state.leave.filter(l => l.leaveMode === t);
+        const days = list.reduce((s, l) => s + (Number(l.totalDays) || 0), 0);
+        const pct = Math.round((list.length / maxLeave) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span>${t} Leave</span><b>${list.length} forms (${days} days)</b></div>
+            <div class="bar"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+
+      const stages = ['New', 'Shortlisted', 'Interview', 'Recommended', 'Hired', 'Rejected'];
+      const appCount = Math.max(1, state.applications.length);
+      $('pipelineChart').innerHTML = stages.map(st => {
+        const cnt = state.applications.filter(a => a.status === st).length;
+        const pct = Math.round((cnt / appCount) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span>${st}</span><b>${cnt}</b></div>
+            <div class="bar"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+
+      const recent = state.leave.slice(0, 6);
+      $('recentLeaveTable').innerHTML = recent.length ? `
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Leave ID</th><th>Employee ID</th><th>Employee Name</th><th>Position</th><th>Location</th><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${recent.map(r => `
+                <tr>
+                  <td><strong>${esc(r.id)}</strong></td>
+                  <td>${state.employees.some(e => e.id === r.employeeId)
+                    ? `<button type="button" class="emp-id-link" onclick="openEmployeeProfile('${esc(r.employeeId)}')">${esc(r.employeeId)} ↗</button>`
+                    : `<code>${esc(r.employeeId)}</code>`}</td>
+                  <td>${esc(r.employeeName || [r.firstName, r.lastName].filter(Boolean).join(' '))}</td>
+                  <td>${esc(r.position || '—')}</td>
+                  <td>${esc(r.workLocation || '—')}</td>
+                  <td>${esc(r.leaveMode)}</td>
+                  <td>${esc(r.leaveStartDate)} → ${esc(r.dueDate)}</td>
+                  <td>${esc(r.totalDays)}</td>
+                  <td>${pill(r.status)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div class="empty">No leave records logged yet.</div>';
+    }
+
+    // Table Rendering
+    function renderTable(kind) {
+      const sc = SCHEMA[kind];
+      const unlocked = canEditForms();
+      const q = ($('search-' + kind)?.value || '').toLowerCase().trim();
+      const flt = $('filter-' + kind)?.value || '';
+      const deptFlt = kind === 'employees' ? activeDepartmentFilter : '';
+
+      if (kind === 'employees') {
+        const banner = $('deptActiveBanner');
+        const label = $('deptActiveLabel');
+        const deptSelect = $('filter-dept-employees');
+        if (deptSelect && deptSelect.value !== deptFlt) deptSelect.value = deptFlt;
+        if (banner && label) {
+          banner.classList.toggle('hidden', !deptFlt);
+          label.textContent = deptFlt;
+        }
+      }
+
+      const rows = (state[kind] || []).filter(r => {
+        const searchable = JSON.stringify({ ...r, photo: '' }).toLowerCase();
+        const matchQ = !q || searchable.includes(q);
+        const matchF = !flt || r.status === flt;
+        const matchDept = !deptFlt || matchesDepartment(r.department, deptFlt);
+        return matchQ && matchF && matchDept;
+      });
+
+      const container = $('table-' + kind);
+      if (!rows.length) {
+        container.innerHTML = '<div class="empty">No matching records found.</div>';
+      } else {
+        container.innerHTML = `
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  ${sc.columns.map(c => `<th>${esc(c[1])}</th>`).join('')}
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    ${sc.columns.map(c => `<td>${formatCell(kind, r, c[0])}</td>`).join('')}
+                    <td>
+                      <button type="button" class="link" onclick="openViewModal('${kind}', '${esc(r.id)}')">View</button>
+                      ${unlocked ? `<button type="button" class="link" onclick="openEditModal('${kind}', '${esc(r.id)}')">Edit</button>` : ''}
+                      ${isAdmin ? `<button type="button" class="link del" onclick="deleteRecord('${kind}', '${esc(r.id)}')">Delete</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const cntEl = $('count-' + kind);
+      if (cntEl) {
+        if (kind === 'timesheets') {
+          const sumReg = rows.reduce((s, r) => s + (Number(r.regularHours) || 0), 0);
+          const sumOt = rows.reduce((s, r) => s + (Number(r.overtimeHours) || 0), 0);
+          const sumTot = rows.reduce((s, r) => s + (Number(r.totalHours) || 0), 0);
+          cntEl.textContent = `Showing ${rows.length} of ${(state[kind] || []).length} entries • Tally Totals: ${sumReg.toFixed(1)} Regular Hrs + ${sumOt.toFixed(1)} Overtime Hrs = ${sumTot.toFixed(1)} Total Hours`;
+        } else {
+          cntEl.textContent = `Showing ${rows.length} of ${(state[kind] || []).length} total records`;
+        }
+      }
+    }
+
+    function formatCell(kind, r, key) {
+      if (key === 'photo') {
+        if (r.photo) return `<img class="avatar" src="${r.photo}" alt="Photo">`;
+        const initials = ((r.firstName || '?')[0] + (r.lastName || '?')[0]).toUpperCase();
+        return `<span class="avatar-placeholder">${esc(initials)}</span>`;
+      }
+      if (key === 'fullName') return `<strong>${esc(empFullName(r))}</strong>`;
+      if (kind === 'employees' && key === 'id') {
+        return `<button type="button" class="emp-id-link" title="Open Employee Profile" onclick="openEmployeeProfile('${esc(r.id)}')">${esc(r.id)} ↗</button>`;
+      }
+      if (key === 'employeeId') {
+        const val = r[key];
+        if (!val) return '—';
+        const exists = state.employees.some(e => e.id === val);
+        return exists
+          ? `<button type="button" class="emp-id-link" title="Open Employee Profile" onclick="openEmployeeProfile('${esc(val)}')">${esc(val)} ↗</button>`
+          : `<code>${esc(val)}</code>`;
+      }
+      if (key === 'id') return `<code>${esc(r[key] || '—')}</code>`;
+      if (key === 'totalHours') return `<strong>${esc(r[key] ?? '0')}</strong>`;
+      if (['status', 'exitPayment', 'policeClearance', 'medicalClearance'].includes(key)) return pill(r[key]);
+      return esc(r[key] ?? '—');
+    }
+
+    // Relational Employee Auto-Fill Helper
+    function bindEmployeeAutofill(formEl, kind) {
+      const idInput = formEl.querySelector('[name="employeeId"]');
+      const picker = formEl.querySelector('#empQuickPicker');
+      if (!idInput) return;
+
+      const applyEmployeeData = (emp) => {
+        if (!emp) return;
+        const setVal = (fieldName, val) => {
+          const el = formEl.querySelector(`[name="${fieldName}"]`);
+          if (el && val !== undefined && val !== null && val !== '') el.value = val;
+        };
+        idInput.value = emp.id;
+        setVal('employeeName', empFullName(emp));
+        setVal('firstName', emp.firstName);
+        setVal('lastName', emp.lastName);
+        setVal('position', emp.title);
+        setVal('department', emp.department);
+        setVal('workLocation', emp.workLocation);
+        setVal('location', emp.workLocation);
+        setVal('supervisor', emp.supervisor);
+        const statusBanner = $('lookupStatusText');
+        if (statusBanner) {
+          statusBanner.innerHTML = `✅ Linked to Employee Register: <strong>${esc(empFullName(emp))}</strong> (${esc(emp.title || 'Staff')})`;
+        }
+      };
+
+      if (picker) {
+        picker.addEventListener('change', () => {
+          const emp = state.employees.find(e => e.id === picker.value);
+          if (emp) applyEmployeeData(emp);
+        });
+      }
+
+      idInput.addEventListener('input', () => {
+        const val = idInput.value.trim().toLowerCase();
+        const emp = state.employees.find(e => e.id.trim().toLowerCase() === val);
+        const statusBanner = $('lookupStatusText');
+        if (emp) {
+          applyEmployeeData(emp);
+          if (picker) picker.value = emp.id;
+        } else if (statusBanner) {
+          statusBanner.textContent = val
+            ? '⚠️ Employee ID not in register yet — you can still type details manually.'
+            : 'Select an employee above or type an Employee ID to auto-fill Name, Position & Location.';
+        }
+      });
+
+      if (kind === 'timesheets') {
+        const tIn = formEl.querySelector('[name="timeIn"]');
+        const tOut = formEl.querySelector('[name="timeOut"]');
+        const sType = formEl.querySelector('[name="shiftType"]');
+        const reg = formEl.querySelector('[name="regularHours"]');
+        const ot = formEl.querySelector('[name="overtimeHours"]');
+        const tot = formEl.querySelector('[name="totalHours"]');
+
+        const recalcModalTs = () => {
+          if (!tIn || !tOut || !reg || !ot || !tot) return;
+          const calc = computeShiftHours(tIn.value, tOut.value, sType ? sType.value : '');
+          reg.value = calc.regular;
+          ot.value = calc.overtime;
+          tot.value = calc.total;
+        };
+
+        if (tIn) tIn.addEventListener('change', recalcModalTs);
+        if (tOut) tOut.addEventListener('change', recalcModalTs);
+        if (sType) sType.addEventListener('change', recalcModalTs);
+      }
+    }
+
+    // Modals: Create / Edit / View
+    function openNewModal(kind) {
+      if (!canEditForms()) {
+        alert('Please sign in or sign up for a user account to access registration forms.');
+        openUserAuthPage('login');
+        return;
+      }
+      modalContext = { kind, id: null };
+      const today = new Date().toISOString().slice(0, 10);
+      const defaults = {
+        status: kind === 'applications' ? 'New' : kind === 'employees' ? 'Active' : kind === 'accommodation' ? 'Issued' : kind === 'timesheets' ? 'Submitted' : 'Pending',
+        department: (kind === 'employees' && activeDepartmentFilter) ? activeDepartmentFilter : '',
+        date: today,
+        shiftDate: today,
+        payPeriod: kind === 'timesheets' ? 'PPE #25' : '',
+        shiftType: kind === 'timesheets' ? 'Day Shift (12h)' : '',
+        timeIn: kind === 'timesheets' ? '06:00' : '',
+        timeOut: kind === 'timesheets' ? '18:00' : '',
+        regularHours: kind === 'timesheets' ? 8 : '',
+        overtimeHours: kind === 'timesheets' ? 4 : '',
+        totalHours: kind === 'timesheets' ? 12 : ''
+      };
+      renderFormModal(kind, defaults);
+    }
+
+    function openEditModal(kind, id) {
+      if (!canEditForms()) {
+        alert('Please sign in or sign up for a user account to edit registration forms.');
+        openUserAuthPage('login');
+        return;
+      }
+      const rec = state[kind].find(x => x.id === id);
+      if (!rec) return;
+      modalContext = { kind, id };
+      renderFormModal(kind, rec);
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPhoto = reader.result;
+        const img = $('photoPreviewImg');
+        if (img) {
+          img.src = pendingPhoto;
+          img.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderFormModal(kind, data) {
+      const sc = SCHEMA[kind];
+      pendingPhoto = data.photo || '';
+      $('modalTitle').textContent = (modalContext.id ? 'Edit ' : 'New ') + sc.title;
+
+      let topHelper = '';
+      if (LINKED_MODULES.has(kind)) {
+        const empOptions = state.employees
+          .map(e => `<option value="${esc(e.id)}" ${data.employeeId === e.id ? 'selected' : ''}>${esc(e.id)} — ${esc(empFullName(e))} (${esc(e.title || 'Staff')})</option>`)
+          .join('');
+        topHelper = `
+          <div class="lookup-banner">
+            <span id="lookupStatusText">Select an employee to auto-fill Name, Position, Department &amp; Location:</span>
+          </div>
+          <div class="field full" style="margin-bottom:14px">
+            <label>Quick-Select Registered Employee (Auto-Fill)</label>
+            <select id="empQuickPicker">
+              <option value="">-- Choose Employee from Register --</option>
+              ${empOptions}
+            </select>
+          </div>
+        `;
+      }
+
+      const fieldsHtml = sc.fields.map(([key, label, type, req, opts]) => {
+        const val = data[key] ?? '';
+        const reqAttr = (req && key !== 'id') ? 'required' : '';
+
+        if (type === 'photo') {
+          return `
+            <div class="field full">
+              <label>${esc(label)}</label>
+              <div style="display:flex;align-items:center;gap:14px">
+                <img id="photoPreviewImg" class="avatar-lg ${pendingPhoto ? '' : 'hidden'}" src="${pendingPhoto}" alt="Preview">
+                <input type="file" accept="image/*" onchange="handlePhotoUpload(event)">
+              </div>
+            </div>
+          `;
+        }
+
+        let inputHtml = '';
+        if (type === 'select') {
+          const optionList = [...(opts || [])];
+          if (val && !optionList.includes(String(val))) optionList.unshift(String(val));
+          inputHtml = `<select name="${key}" ${reqAttr}><option value="">Select…</option>${optionList.map(o => `<option value="${esc(o)}" ${String(val) === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+        } else if (type === 'textarea') {
+          inputHtml = `<textarea name="${key}" ${reqAttr}>${esc(val)}</textarea>`;
+        } else {
+          const placeholder = key === 'id' ? 'Leave blank to auto-generate ID' : '';
+          const stepAttr = type === 'number' ? 'step="any"' : '';
+          inputHtml = `<input name="${key}" type="${type}" ${stepAttr} value="${esc(val)}" placeholder="${placeholder}" ${reqAttr}>`;
+        }
+
+        return `<div class="field ${type === 'textarea' ? 'full' : ''}"><label>${esc(label)}${req && key !== 'id' ? ' *' : ''}</label>${inputHtml}</div>`;
+      }).join('');
+
+      $('modalBody').innerHTML = `${topHelper}<div class="formgrid">${fieldsHtml}</div>`;
+      $('modalFoot').innerHTML = `
+        <button type="button" class="btn" onclick="closeRecordModal()">Cancel</button>
+        <button type="submit" class="btn primary">Save ${esc(sc.title)}</button>
+      `;
+
+      $('recordModal').classList.add('open');
+      if (LINKED_MODULES.has(kind)) bindEmployeeAutofill($('recordForm'), kind);
+    }
+
+    function openViewModal(kind, id) {
+      const rec = state[kind].find(x => x.id === id);
+      if (!rec) return;
+      const sc = SCHEMA[kind];
+      const unlocked = canEditForms();
+      $('modalTitle').textContent = `${sc.title} — ${rec.id}`;
+
+      $('modalBody').innerHTML = `
+        <div class="detail-grid">
+          ${sc.fields.map(([key, label, type]) => {
+            if (type === 'photo') {
+              return `<div class="detail-item full"><small>${esc(label)}</small><div>${rec.photo ? `<img class="avatar-lg" src="${rec.photo}" alt="Photo">` : 'No photo uploaded'}</div></div>`;
+            }
+            return `<div class="detail-item ${type === 'textarea' ? 'full' : ''}"><small>${esc(label)}</small><div>${esc(rec[key] ?? '—')}</div></div>`;
+          }).join('')}
+        </div>
+      `;
+
+      $('modalFoot').innerHTML = `
+        <button type="button" class="btn" onclick="closeRecordModal()">Close</button>
+        ${isAdmin ? `<button type="button" class="btn danger" onclick="deleteRecord('${kind}', '${esc(id)}')">Delete</button>` : ''}
+        ${unlocked ? `<button type="button" class="btn primary" onclick="openEditModal('${kind}', '${esc(id)}')">Edit Record</button>` : ''}
+      `;
+      $('recordModal').classList.add('open');
+    }
+
+    function closeRecordModal() {
+      $('recordModal').classList.remove('open');
+      pendingPhoto = '';
+    }
+
+    function saveRecord(e) {
+      e.preventDefault();
+      if (!canEditForms() || !modalContext) return;
+      const { kind, id } = modalContext;
+      const formData = new FormData(e.target);
+      const entry = Object.fromEntries(formData.entries());
+
+      if (kind === 'employees') {
+        entry.photo = pendingPhoto || (id ? (state.employees.find(x => x.id === id)?.photo || '') : '');
+      }
+
+      if (kind === 'leave' && (entry.firstName || entry.lastName)) {
+        entry.employeeName = [entry.firstName, entry.lastName].filter(Boolean).join(' ');
+      }
+
+      if (kind === 'timesheets') {
+        entry.regularHours = parseFloat(entry.regularHours) || 0;
+        entry.overtimeHours = parseFloat(entry.overtimeHours) || 0;
+        entry.totalHours = parseFloat(entry.totalHours) || Math.round((entry.regularHours + entry.overtimeHours) * 100) / 100;
+      }
+
+      if (!entry.id || !entry.id.trim()) {
+        const prefix = kind === 'timesheets' ? 'TS' : kind.slice(0, 3).toUpperCase();
+        entry.id = `${prefix}-${Date.now().toString().slice(-6)}`;
+      } else {
+        entry.id = entry.id.trim();
+      }
+
+      const duplicate = state[kind].some(x => x.id === entry.id && x.id !== id);
+      if (duplicate) {
+        alert(`ID "${entry.id}" already exists in ${SCHEMA[kind].title}. Please use a unique ID.`);
+        return;
+      }
+
+      if (id) {
+        const idx = state[kind].findIndex(x => x.id === id);
+        if (idx !== -1) state[kind][idx] = { ...state[kind][idx], ...entry };
+      } else {
+        state[kind].unshift(entry);
+      }
+
+      saveState();
+      closeRecordModal();
+      refreshCurrentView();
+      toast(`${SCHEMA[kind].title} saved successfully`);
+    }
+
+    function deleteRecord(kind, id) {
+      if (!isAdmin) return;
+      if (!confirm(`Delete record ${id} permanently?`)) return;
+      state[kind] = state[kind].filter(x => x.id !== id);
+      saveState();
+      closeRecordModal();
+      refreshCurrentView();
+      toast('Record deleted');
+    }
+
+    // Reports & CSV / JSON Export & Import
+    function renderReports() {
+      $('reportCards').innerHTML = Object.keys(SCHEMA).map(k => `
+        <div class="panel">
+          <div class="panelhead">
+            <h3>${esc(TITLES[k] || k)}</h3>
+            <span class="pill">${(state[k] || []).length} rows</span>
+          </div>
+          <div class="panelbody">
+            <p class="small muted" style="margin-top:0">Export all ${(state[k] || []).length} records to an Excel-compatible CSV file.</p>
+            <button type="button" class="btn" onclick="exportCSV('${k}')">⬇ Export ${esc(k.toUpperCase())} CSV</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCSV(kind) {
+      const rows = state[kind] || [];
+      if (!rows.length) { toast('No records available to export'); return; }
+      const keys = [...new Set(rows.flatMap(Object.keys))].filter(k => k !== 'photo');
+      const escapeCell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = [
+        keys.map(escapeCell).join(','),
+        ...rows.map(r => keys.map(k => escapeCell(r[k])).join(','))
+      ].join('\r\n');
+      triggerDownload('\ufeff' + csv, `ultimax_${kind}_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv;charset=utf-8');
+      toast(`Exported ${rows.length} ${kind} rows`);
+    }
+
+    function exportBackup() {
+      const payload = {
+        system: 'Ultimax Security Services HRIS',
+        version: '3.9',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), `ultimax_hris_backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      toast('Full JSON backup downloaded');
+    }
+
+    function restoreBackup(e) {
+      if (!isAdmin) return;
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const incoming = parsed.data || parsed.records || parsed;
+          if (!incoming || typeof incoming !== 'object') throw new Error('Invalid format');
+          if (!confirm('Replace current HRIS database with this backup file?')) return;
+          for (const k of Object.keys(SCHEMA)) {
+            state[k] = Array.isArray(incoming[k]) ? incoming[k] : [];
+          }
+          saveState();
+          refreshCurrentView();
+          toast('Backup restored successfully');
+        } catch (err) {
+          alert('Invalid JSON backup file.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function importCSV() {
+      if (!canEditForms()) return;
+      const file = $('csvFile').files?.[0];
+      const kind = $('importKind').value;
+      if (!file) { alert('Please select a CSV file first.'); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const lines = reader.result.split(/\r?\n/).filter(l => l.trim() !== '');
+          if (lines.length < 2) throw new Error('Empty CSV');
+          const parseLine = line => {
+            const out = [];
+            let cur = '', inQ = false;
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              if (ch === '"' && inQ && line[i + 1] === '"') { cur += '"'; i++; }
+              else if (ch === '"') inQ = !inQ;
+              else if (ch === ',' && !inQ) { out.push(cur); cur = ''; }
+              else cur += ch;
+            }
+            out.push(cur);
+            return out;
+          };
+          const headers = parseLine(lines[0]).map(h => h.trim().replace(/^\uFEFF/, ''));
+          const existingIds = new Set(state[kind].map(r => r.id));
+          let added = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const vals = parseLine(lines[i]);
+            const obj = {};
+            headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ''; });
+            if (!obj.id) obj.id = `${kind === 'timesheets' ? 'TS' : kind.slice(0, 3).toUpperCase()}-${Date.now().toString().slice(-5)}-${i}`;
+            if (!existingIds.has(obj.id)) {
+              state[kind].unshift(obj);
+              existingIds.add(obj.id);
+              added++;
+            }
+          }
+          saveState();
+          refreshCurrentView();
+          toast(`Imported ${added} new rows into ${kind}`);
+        } catch (err) {
+          alert('Failed to parse CSV file. Ensure standard comma-separated format with headers.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToSeedData() {
+      if (!isAdmin) return;
+      if (!confirm('Restore the default Ultimax dataset? Any custom edits will be overwritten.')) return;
+      state = getSeedData();
+      saveState();
+      refreshCurrentView();
+      toast('Default Ultimax dataset restored');
+    }
+
+    function clearAllData() {
+      if (!isAdmin) return;
+      if (!confirm('Permanently delete ALL records across every HRIS module?')) return;
+      for (const k of Object.keys(SCHEMA)) state[k] = [];
+      saveState();
+      refreshCurrentView();
+      toast('All HRIS records cleared');
+    }
+
+    // Initialize UI & Restore Active User Session
+    restoreUserSession();
+    updateAuthUI();
+
+    // ===== PWA Service Worker + Install App Button =====
+    let deferredInstallPrompt = null;
+
+    function isIos() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function isInStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function updateInstallButtonVisibility() {
+      const btn = document.getElementById('installAppBtn');
+      if (!btn) return;
+
+      // Already running as installed app → hide button
+      if (isInStandaloneMode()) {
+        btn.style.display = 'none';
+        return;
+      }
+
+      // Always show the button when not installed
+      btn.style.display = 'inline-flex';
+      btn.innerHTML = '📲 Install App';
+    }
+
+    function triggerPwaInstall() {
+      // Already installed
+      if (isInStandaloneMode()) {
+        toast('App is already installed');
+        return;
+      }
+
+      // iOS – show instructions
+      if (isIos()) {
+        alert(
+          'To install ULTIMAX HRIS on your iPhone/iPad:\n\n' +
+          '1. Open this page in Safari\n' +
+          '2. Tap the Share button (□↑) at the bottom\n' +
+          '3. Scroll down and tap “Add to Home Screen”\n' +
+          '4. Tap “Add”\n\n' +
+          'The app will appear on your Home Screen.'
+        );
+        return;
+      }
+
+      // Android / Chrome – use native install prompt if available
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            toast('ULTIMAX HRIS is being installed…');
+          }
+          deferredInstallPrompt = null;
+          updateInstallButtonVisibility();
+        });
+        return;
+      }
+
+      // Fallback instructions when opened as file or without install support
+      const isFile = location.protocol === 'file:';
+      const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+      if (isFile) {
+        alert(
+          'Install App works after the site is hosted online.\n\n' +
+          'Please upload the files to GitHub Pages (or any HTTPS host),\n' +
+          'then open the live link on your phone and tap “Install App” again.\n\n' +
+          'Opening the HTML file directly cannot install the app.'
+        );
+      } else {
+        alert(
+          'To install ULTIMAX HRIS:\n\n' +
+          '• Android: Use Chrome menu (⋮) → “Install app” or “Add to Home screen”\n' +
+          '• iPhone: Use Safari → Share → “Add to Home Screen”\n\n' +
+          'If you are on desktop, open the same link on your phone.'
+        );
+      }
+    }
+
+    // Capture the browser's install prompt (Android / Chrome)
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtonVisibility();
+    });
+
+    // Hide button after successful install
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonVisibility();
+      toast('ULTIMAX HRIS installed successfully!');
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => {
+            console.log('ULTIMAX HRIS Service Worker registered:', reg.scope);
+          })
+          .catch((err) => {
+            console.warn('Service Worker registration failed:', err);
+          });
+        updateInstallButtonVisibility();
+      });
+    } else {
+      updateInstallButtonVisibility();
+    }
+
+  </script>
+</body>
+
+</html>
+
